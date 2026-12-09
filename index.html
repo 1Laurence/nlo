@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>非线性光学 · 00讲 速查手册</title>
+<style>
+:root{--fg:#1f2328;--muted:#5b6672;--line:#d8dee4;--accent:#1f4e79;--bg:#fff;--box:#f7fafc;--hot:#b3261e;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0 auto;padding:0 16px 70px;max-width:820px;background:var(--bg);color:var(--fg);
+ font:16px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;}
+#bar{position:sticky;top:0;z-index:20;display:flex;gap:14px;align-items:center;
+ padding:8px 2px;background:var(--bg);border-bottom:1px solid var(--line)}
+.barlink{color:#0b63b8;text-decoration:none;font-size:13px}
+#toggle{margin-left:auto;padding:5px 12px;border-radius:16px;border:1px solid var(--line);
+ background:var(--box);color:var(--accent);font-size:12.5px;cursor:pointer}
+h1{font-size:22px;margin:14px 0 6px;color:#16324f;border-bottom:2px solid var(--accent);padding-bottom:8px}
+.lead{font-size:13px;color:var(--muted);margin:0 0 16px}
+#toc{border:1px solid var(--line);border-radius:10px;padding:10px 16px 14px;background:var(--box);margin-bottom:20px}
+#toc>b{color:var(--accent);font-size:14px;letter-spacing:.05em}
+#toc ol{margin:8px 0 0;padding-left:20px}
+#toc li{margin:6px 0;line-height:1.5}
+#toc a{color:#0b63b8;text-decoration:none;font-weight:600;font-size:14.5px}
+.cnt{float:right;color:var(--muted);font-size:12px}
+.desc{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+h2{font-size:17px;color:var(--accent);margin:30px 0 6px;padding-bottom:5px;border-bottom:1px solid var(--line);
+ display:flex;justify-content:space-between;align-items:baseline;scroll-margin-top:44px}
+.up{font-size:12px;font-weight:400;color:#0b63b8;text-decoration:none}
+.sub{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+.kps{border:1px dashed var(--line);border-radius:9px;padding:8px 14px;margin:0 0 14px;background:#fff}
+.kps>b{font-size:12px;color:var(--accent);letter-spacing:.08em}
+.kps ul{list-style:none;margin:6px 0 0;padding:0;columns:2;column-gap:22px}
+.kps li{margin:4px 0;font-size:13.5px;break-inside:avoid}
+.kps a{color:#0b63b8;text-decoration:none}
+.kps a:hover{text-decoration:underline}
+.st{color:#c7a24a;font-size:11px;margin-left:5px}
+.hot{background:#fdeceb;color:var(--hot);border:1px solid #f3c3bf;border-radius:4px;
+ padding:0 5px;font-size:11px;margin-right:6px;font-style:normal;font-weight:600}
+i.hot{margin-right:5px}
+section{scroll-margin-top:46px}
+article{border:1px solid var(--line);border-radius:9px;padding:12px 14px;margin:10px 0;background:#fff;
+ scroll-margin-top:48px}
+article:target{border-color:#7cb3e8;box-shadow:0 0 0 3px #e8f1fa}
+h3{font-size:15px;margin:0 0 6px;line-height:1.6;font-weight:600}
+h4{font-size:13px;color:var(--accent);margin:18px 0 6px;padding-left:8px;border-left:3px solid var(--accent);
+ scroll-margin-top:48px}
+.meta{font-size:12px;color:var(--muted);margin-bottom:8px}
+.ans{background:var(--box);border-left:3px solid #9db8d2;border-radius:0 6px 6px 0;padding:9px 12px;
+ font-size:14px;line-height:1.8}
+.ans.small{font-size:13.5px}
+.opts{font-size:13.5px;color:#3b4652;margin:0 0 8px}
+.key{color:#b3261e;font-size:15px}
+.ok{color:#1a7f45}.no{color:#b3261e}
+.back{margin-top:8px;font-size:12px}
+.back a{color:#0b63b8;text-decoration:none;margin-right:14px}
+#float{position:fixed;right:16px;bottom:16px;width:42px;height:42px;border-radius:50%;
+ background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;
+ text-decoration:none;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.2);opacity:.85}
+body.hide-ans .ans{display:none}
+.searchbox{position:relative;flex:1;max-width:360px}
+#q{width:100%;padding:5px 10px;border:1px solid var(--line);border-radius:16px;background:var(--box);
+ color:var(--fg);font-size:12.5px;outline:none}
+#q:focus{border-color:#7cb3e8}
+#hits{position:absolute;top:34px;left:0;right:0;background:var(--bg);border:1px solid var(--line);
+ border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.12);max-height:52vh;overflow:auto;display:none;z-index:30}
+#hits.on{display:block}
+#hits a{display:block;padding:7px 10px;border-bottom:1px solid var(--line);color:var(--fg);text-decoration:none;font-size:13px}
+#hits a:last-child{border-bottom:0}
+#hits a:hover,#hits a.sel{background:var(--box)}
+#hits .k{color:var(--muted);font-size:11.5px;margin-left:6px}
+#hits .no{padding:8px 10px;color:var(--muted);font-size:12.5px}
+@media (max-width:520px){.kps ul{columns:1}}
+@media (prefers-color-scheme:dark){
+ :root{--fg:#e6e6e6;--muted:#a3adb8;--line:#3a4149;--accent:#7cb3e8;--bg:#1b1f24;--box:#22272e;}
+ h1{color:#cfe3f7}article{background:#1f242a}.kps{background:#1f242a;border-color:#3a4149}
+ .hot{background:#3a2320;border-color:#6b3733;color:#ff9b90}.ans{border-left-color:#4a6b8a}
+ .st{color:#d9b768}
+}
+</style><script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head><body>
+<div id="bar">
+  <a href="#toc" class="barlink">目录</a>
+  <a href="#top" class="barlink">顶部</a>
+  <div class="searchbox"><input id="q" type="search" placeholder="搜知识点 / 题号 / 关键词" autocomplete="off"><div id="hits"></div></div>
+  <button id="toggle" class="barbtn">隐藏答案</button>
+</div>
+<h1 id="top">非线性光学 · 00讲 速查手册</h1>
+<p class="lead">目录 → 选讲次 → 该讲的知识点清单 → 点知识点看题目与答案。</p>
+<nav id="toc"><b>目录</b><ol>
+<li><a href="#l1">第 1 讲　绪论</a><span class="cnt">2 题</span><span class="desc">定义、线性 vs 非线性、χ⁽ⁿ⁾、发展史</span></li>
+<li><a href="#l2">第 2 讲　非线性波动方程</a><span class="cnt">2 题</span><span class="desc">麦氏方程→波方程、慢变振幅、方程个数</span></li>
+<li><a href="#l3">第 3 讲　极化率张量与对称性</a><span class="cnt">5 题</span><span class="desc">张量阶数、五种对称性、中心对称、d 系数</span></li>
+<li><a href="#l4">第 4 讲　晶体对称性与 χ 实虚部</a><span class="cnt">5 题</span><span class="desc">诺伊曼、KDP、洛伦兹振子、KK 关系</span></li>
+<li><a href="#l5">第 5 讲　三波耦合方程与 SHG</a><span class="cnt">6 题</span><span class="desc">四假设、Manley-Rowe、参量分类、效率、L_c</span></li>
+<li><a href="#l6">第 6 讲　相位匹配</a><span class="cnt">6 题</span><span class="desc">高消耗、双折射、I/II 类、角度与温度、QPM</span></li>
+<li><a href="#l7">第 7 讲　倍频技术</a><span class="cnt">3 题</span><span class="desc">高斯光束、d_eff、允许量、腔内外、三种长度</span></li>
+<li><a href="#l8">第 8 讲　和频差频与参量</a><span class="cnt">5 题</span><span class="desc">SFG/DFG、OPA、OPO、阈值、调谐</span></li>
+<li><a href="#l9">第 9 讲　四波耦合与相位共轭</a><span class="cnt">6 题</span><span class="desc">THG、FWM、DFWM、OPC</span></li>
+<li><a href="#l10">第 10 讲　光克尔效应</a><span class="cnt">5 题</span><span class="desc">SPM/XPM、自聚焦、临界功率、超连续</span></li>
+<li><a href="#l11">第 11 讲　非线性光吸收</a><span class="cnt">5 题</span><span class="desc">SA/RSA/TPA、五能级、光限幅</span></li>
+<li><a href="#mcq">选择题 60 题</a><span class="cnt">60 题</span></li>
+<li><a href="#tf">判断题 30 道</a><span class="cnt">30 题</span></li>
+</ol></nav>
+<section id="l1">
+<h2>第 1 讲　绪论<a class="up" href="#toc">↑ 目录</a></h2>
+<p class="sub">定义、线性 vs 非线性、χ⁽ⁿ⁾、发展史</p>
+<div class="kps"><b>知识点</b><ul>
+<li><a href="#q1">Q1　什么是非线性光学</a><span class="st">★★★</span></li>
+<li><a href="#q2">Q2　为什么非线性光学现</a><span class="st">★★★</span></li>
+</ul></div>
+<article id="q1">
+<h3><b>Q1</b>　什么是非线性光学？它与线性光学的本质区别是什么？</h3>
+<div class="meta">★★★ · 第 1 讲</div>
+<div class="ans">答：①定义：研究强光与物质相互作用中，介质极化强度 P 与光电场 E 成非线性关系的现象；②数学：P = ε₀(χ⁽¹⁾E + χ⁽²⁾EE + χ⁽³⁾EEE + …)，高阶项不可忽略；③物理：光波之间、光与介质之间可交换能量，产生新频率，n、α 随光强变化；④现象：倍频、和频、四波混频、自聚焦、相位共轭等，且不再满足叠加原理。</div>
+<div class="back"><a href="#l1">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q2">
+<h3><b>Q2</b>　为什么非线性光学现象直到激光出现才被观察到？</h3>
+<div class="meta">★★★ · 第 1 讲</div>
+<div class="ans">答：①由级数收敛要求，高阶项与线性项之比 ≈ (χ⁽ⁿ⁺¹⁾/χ⁽ⁿ⁾)E ≈ E/E_原子；②E_原子 ≈ 5.8×10⁹~1.6×10¹⁰ V/m，普通光源即使聚焦也远小于此；③1960 年激光（尤其调 Q 脉冲）可提供 10⁶ V/cm 以上强场，使 E 与 E_原子可比；④故非线性光学本质是"强光光学"。</div>
+<div class="back"><a href="#l1">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+</section>
+<section id="l2">
+<h2>第 2 讲　非线性波动方程<a class="up" href="#toc">↑ 目录</a></h2>
+<p class="sub">麦氏方程→波方程、慢变振幅、方程个数</p>
+<div class="kps"><b>知识点</b><ul>
+<li><a href="#q8">Q8　写出非线性波动方程</a><span class="st">★★</span></li>
+<li><a href="#q9">Q9　什么是慢变振幅近似</a><span class="st">★★★</span></li>
+</ul></div>
+<article id="q8">
+<h3><b>Q8</b>　写出非线性波动方程，说明 P_NL 的物理意义。</h3>
+<div class="meta">★★ · 第 2 讲</div>
+<div class="ans">答：①∇×∇×E + (1/c²)∂²E/∂t² = −μ₀∂²P_NL/∂t²，有吸收时左端加 μ₀σ∂E/∂t；②频域为 ∇×∇×E − k²E = −μ₀ω²P_NL；③物理意义：右端相当于<strong>次波源</strong>，非线性极化以新频率振荡并向空间辐射，产生新频率光波；④只要求出 P_NL，再解方程即可得该介质的非线性现象；P_NL = 0 时退化为线性波动方程。</div>
+<div class="back"><a href="#l2">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q9">
+<h3><b>Q9</b>　什么是慢变振幅近似？为什么必须引入？</h3>
+<div class="meta">★★★ · 第 2 讲</div>
+<div class="ans">答：①内容：光场包络在一个波长、一个周期内变化极慢，｜∂²A/∂z²｜ ≪ ｜k∂A/∂z｜、｜∂²A/∂t²｜ ≪ ｜ω∂A/∂t｜；②作用：把二阶波动方程降为一阶微分方程，可对 z 直接积分得解析解；③物理含义：快变相位与缓变包络分离，E = A(r,t)exp[i(k·r − ωt)]；④适用：常规非线性过程均满足，超短脉冲强聚焦时需修正。</div>
+<div class="back"><a href="#l2">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+</section>
+<section id="l3">
+<h2>第 3 讲　极化率张量与对称性<a class="up" href="#toc">↑ 目录</a></h2>
+<p class="sub">张量阶数、五种对称性、中心对称、d 系数</p>
+<div class="kps"><b>知识点</b><ul>
+<li><a href="#q3">Q3　χ⁽¹⁾</a><span class="st">★★</span></li>
+<li><i class="hot">高频</i><a href="#q4">Q4　非线性极化率张量有</a><span class="st">★★★</span></li>
+<li><i class="hot">高频</i><a href="#q5">Q5　证明中心对称介质不</a><span class="st">★★★</span></li>
+<li><a href="#q6">Q6　什么是 Klein</a><span class="st">★★</span></li>
+<li><a href="#q7">Q7　什么是简并因子</a><span class="st">★</span></li>
+</ul></div>
+<article id="q3">
+<h3><b>Q3</b>　χ⁽¹⁾、χ⁽²⁾、χ⁽³⁾ 各是几阶张量、多少个分量？物理意义是什么？</h3>
+<div class="meta">★★ · 第 3 讲</div>
+<div class="ans">答：①χ⁽¹⁾ 二阶张量 9 元，描述线性极化与线性折射率；②χ⁽²⁾ 三阶张量 27 元，描述 SHG、SFG、DFG、Pockels；③χ⁽³⁾ 四阶张量 81 元，描述 THG、FWM、光克尔、TPA；④通式 χ⁽ⁿ⁾ 为 (n+1) 阶、3^(n+1) 个分量，是光与物质非线性相互作用的基本参量。</div>
+<div class="back"><a href="#l3">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q4">
+<h3><span class="hot">高频 1</span><b>Q4</b>　非线性极化率张量有哪些对称性？各起什么作用？</h3>
+<div class="meta">★★★ · 第 3 讲</div>
+<div class="ans">答：①真实性条件：E、P 为实函数 ⇒ χ(−ω;−ω₁,…) = χ*(ω;ω₁,…)，不减少独立元；②本征置换对称性：输入频率与其下标可互换，<strong>不减少</strong>独立元，只把相等元素合并；③Kleinman 对称性：频率远低于共振、无色散，下标全排列，χ⁽²⁾ 27→18；④完全置换对称性：无损耗且远离共振，18→10；⑤空间结构对称性：由点群决定，对称性越高元越少，中心对称介质 χ⁽²⁾ ≡ 0。</div>
+<div class="back"><a href="#l3">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q5">
+<h3><span class="hot">高频 2</span><b>Q5</b>　证明中心对称介质不存在二阶非线性效应。</h3>
+<div class="meta">★★★ · 第 3 讲</div>
+<div class="ans">答：①中心反演下 E → −E、P → −P，规律不变 ⇒ P⁽²⁾(−E) = −P⁽²⁾(E)；②按定义 P⁽²⁾ = ε₀χ⁽²⁾EE ⇒ P⁽²⁾(−E) = ε₀χ⁽²⁾(−E)(−E) = P⁽²⁾(E)；③联立得 P⁽²⁾ = −P⁽²⁾ ⇒ P⁽²⁾ = 0 ⇒ χ⁽²⁾ ≡ 0；④同理偶阶全为零、奇阶可存 ⇒ 倍频必须用非中心对称晶体（KDP、BBO、LBO、LiNbO₃、KTP），玻璃液体只能靠三阶效应。</div>
+<div class="back"><a href="#l3">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q6">
+<h3><b>Q6</b>　什么是 Kleinman 对称性？条件与价值是什么？</h3>
+<div class="meta">★★ · 第 3 讲</div>
+<div class="ans">答：①条件：所有入射频率及其和、差都远低于介质共振频率，介质无损耗、极化率近似与频率无关（无色散）；②内容：张量所有下标可任意交换，dᵢⱼₖ 全对称；③价值：独立元 27→18（约化下标后 10），简化 d_eff 的表达式与测量工作；④注意：共振区不成立。</div>
+<div class="back"><a href="#l3">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q7">
+<h3><b>Q7</b>　什么是简并因子？d 系数与 χ⁽²⁾ 是什么关系？</h3>
+<div class="meta">★ · 第 3 讲</div>
+<div class="ans">答：①当参与作用的频率有相同时，极化表达式中出现多个数值相等的置换项，其数目即简并因子 D；②作用是使 SHG、SFG、DFG 测得的同阶极化率互相衔接、不突变；③工程定义 d = χ⁽²⁾/2，于是 P(2ω) = ε₀d_effE²(ω)；④三阶对应 P⁽³⁾(ω) = (3/4)ε₀χ⁽³⁾｜E｜²E，3/4 也是简并因子。</div>
+<div class="back"><a href="#l3">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+</section>
+<section id="l4">
+<h2>第 4 讲　晶体对称性与 χ 实虚部<a class="up" href="#toc">↑ 目录</a></h2>
+<p class="sub">诺伊曼、KDP、洛伦兹振子、KK 关系</p>
+<div class="kps"><b>知识点</b><ul>
+<li><a href="#q10">Q10　诺伊曼原理是什么</a><span class="st">★★</span></li>
+<li><i class="hot">高频</i><a href="#q11">Q11　χ 的实部与虚部分</a><span class="st">★★★</span></li>
+<li><a href="#q12">Q12　什么是 Krame</a><span class="st">★★★</span></li>
+<li><a href="#q13">Q13　用洛伦兹振子模型解</a><span class="st">★★</span></li>
+<li><a href="#q14">Q14　强光下为什么要用非</a><span class="st">★</span></li>
+</ul></div>
+<article id="q10">
+<h3><b>Q10</b>　诺伊曼原理是什么？如何用它确定张量形式？</h3>
+<div class="meta">★★ · 第 4 讲</div>
+<div class="ans">答：①内容：晶体任何物理性质的对称元素必须包含该晶体所属点群的全部对称元素，即性质对称性不低于点群对称性；②做法：把每个对称操作写成坐标变换矩阵，作用于待求张量，令变换前后张量元相等，解出哪些元为零、哪些元相等；③结果：对称性越高独立元越少，如 KDP（D₂d）χ⁽²⁾ 由 27 个减为 3 个（d₁₄ = d₂₅ = d₃₆）；④它是经验性假设原理，已被大量实验证实。</div>
+<div class="back"><a href="#l4">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q11">
+<h3><span class="hot">高频 3</span><b>Q11</b>　χ 的实部与虚部分别对应什么物理量？为什么？</h3>
+<div class="meta">★★★ · 第 4 讲</div>
+<div class="ans">答：①实部对应折射率（色散）：P 与 E 同相的分量只改变相位 Δφ = (2π/λ)ΔnL，不改变振幅；②虚部对应吸收：P 与 E 相差 90° 的分量对场做功，导致振幅衰减；③数学上由 n² = 1 + χ⁽¹⁾、α = (ω/nc)χ″ 得出；④推广到三阶：Reχ⁽³⁾ → n₂（光克尔），Imχ⁽³⁾ → β（双光子吸收/饱和吸收）。</div>
+<div class="back"><a href="#l4">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q12">
+<h3><b>Q12</b>　什么是 Kramers-Kronig 关系？有什么实用价值？</h3>
+<div class="meta">★★★ · 第 4 讲</div>
+<div class="ans">答：①由因果律决定，响应的实部与虚部互为希尔伯特变换：Δn(ω) = (c/π)P.V.∫Δα(ω′)/(ω′²−ω²)dω′；②意义：吸收谱与色散不独立，测其一可得另一；③实用：n₂ 难直接测，可先测非线性吸收 β（Z 扫描），再由 KK 关系求 n₂ 和 χ⁽³⁾；④解释了饱和吸收必伴饱和折射、反饱和吸收必伴反饱和折射。</div>
+<div class="back"><a href="#l4">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q13">
+<h3><b>Q13</b>　用洛伦兹振子模型解释正常色散、反常色散与吸收。</h3>
+<div class="meta">★★ · 第 4 讲</div>
+<div class="ans">答：①模型：电子受弹性恢复力与阻尼，r̈ + 2γṙ + ω₀²r = −(e/m)E，解得 χ⁽¹⁾ = Ne²/[mε₀(ω₀²−ω²−2iγω)]；②远离共振（ω ≪ ω₀）：实部随 ω 增大而增大，n 随频率升高而增大，即正常色散；③靠近共振：虚部出现吸收峰，实部在峰两侧急剧变化并变号，长波侧 n 大于短波侧，即反常色散；④结论：出现反常色散必意味着该波段有强吸收。</div>
+<div class="back"><a href="#l4">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q14">
+<h3><b>Q14</b>　强光下为什么要用非简谐振子？微扰法成立的条件？</h3>
+<div class="meta">★ · 第 4 讲</div>
+<div class="ans">答：①强光使电子偏离平衡位置变大，恢复力含非简谐项 a r²，方程非线性；②因 a r² 远小于 ω₀²r，可把 r 展为幂级数逐阶求解（微扰）；③展开得 χ⁽²⁾、χ⁽³⁾，依次减弱约 1/E_原子；④成立条件：场强仍远小于 E_原子，接近原子内场时介质电离击穿，展开失效。</div>
+<div class="back"><a href="#l4">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+</section>
+<section id="l5">
+<h2>第 5 讲　三波耦合方程与 SHG<a class="up" href="#toc">↑ 目录</a></h2>
+<p class="sub">四假设、Manley-Rowe、参量分类、效率、L_c</p>
+<div class="kps"><b>知识点</b><ul>
+<li><i class="hot">高频</i><a href="#q15">Q15　导出三波耦合波方程</a><span class="st">★★★</span></li>
+<li><a href="#q16">Q16　Manley-Ro</a><span class="st">★★★</span></li>
+<li><i class="hot">高频</i><a href="#q17">Q17　参量过程与非参量过</a><span class="st">★★★</span></li>
+<li><i class="hot">高频</i><a href="#q18">Q18　倍频效率与哪些量有</a><span class="st">★★★</span></li>
+<li><a href="#q19">Q19　为什么"倍频晶体越</a><span class="st">★★★</span></li>
+<li><a href="#q20">Q20　耦合波方程中"耦合</a><span class="st">★★</span></li>
+</ul></div>
+<article id="q15">
+<h3><span class="hot">高频 4</span><b>Q15</b>　导出三波耦合波方程用了哪些假设？</h3>
+<div class="meta">★★★ · 第 5 讲</div>
+<div class="ans">答：①平面波近似：E 为无限大平面波、只随 z 变化（忽略衍射与横向分布）；②单向（或双向）传播，取前向波；③慢变振幅近似，二阶导数降为一阶；④标量近似：偏振方向固定，用有效非线性极化率 χ_eff（或 d_eff）；⑤此外忽略二阶以上高阶非线性极化。结果：三个一阶方程，右端为"另两个场之积"。</div>
+<div class="back"><a href="#l5">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q16">
+<h3><b>Q16</b>　Manley-Rowe 关系说明什么？</h3>
+<div class="meta">★★★ · 第 5 讲</div>
+<div class="ans">答：①(1/ω₁)dI₁/dz = (1/ω₂)dI₂/dz = −(1/ω₃)dI₃/dz；②总光强守恒：I₁+I₂+I₃ = 常数，入射场能量的减少等于产生场能量的增加；③光子按 1:1:1 交换：每产生一个 ω₃ 光子必湮灭一个 ω₁ 和一个 ω₂ 光子；④本质：参量过程中介质不参与能量交换，只在光场间转移。</div>
+<div class="back"><a href="#l5">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q17">
+<h3><span class="hot">高频 5</span><b>Q17</b>　参量过程与非参量过程有什么区别？各举三例。</h3>
+<div class="meta">★★★ · 第 5 讲</div>
+<div class="ans">答：①参量：介质原子作用后回到初态、不感生实质激发，能量只在光波间转移，<strong>要求相位匹配</strong>；例 SHG、SFG、OPO、FWM、THG。②非参量：能量在光场与介质内能间交换、原子终态≠初态，<strong>不要求相位匹配</strong>（相位自行匹配）；例 SA、TPA、SRS、SBS。③判别口诀：介质是否"留下激发"＋是否必须 Δk = 0。</div>
+<div class="back"><a href="#l5">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q18">
+<h3><span class="hot">高频 6</span><b>Q18</b>　倍频效率与哪些量有关？如何提高？</h3>
+<div class="meta">★★★ · 第 5 讲</div>
+<div class="ans">答：①η = (2ω₁²d_eff²L²/(ε₀c³n₁²n₂))I₁sinc²(ΔkL/2)，即 η ∝ d_eff²L²I₁·sinc²；②提高：选 d_eff 大的非中心对称晶体、提高基频功率密度（聚焦/脉冲/腔内）、实现相位匹配 Δk=0、选最佳晶体长度、改善光束质量（基横模）、压缩线宽与发散角、降低损耗；③注意 L 不是越长越好（受三种特征长度限制）。</div>
+<div class="back"><a href="#l5">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q19">
+<h3><b>Q19</b>　为什么"倍频晶体越长越好"是错的？</h3>
+<div class="meta">★★★ · 第 5 讲</div>
+<div class="ans">答：①失配时有相干长度 L_c = π/Δk，超过后倍频光回流给基频光，效率周期性下降；②匹配时基频被耗尽，η = tanh²(ΓL) 趋于饱和，有效倍频长度 L_eff = 1/Γ；③双折射走离使 o、e 光分离，孔径长度 L_a = D/ρ 限制有效作用长度；④晶体越长，允许角、允许线宽、允许温度越小，对光束与环境要求越苛刻；⑤吸收散射与端面损耗也随长度增大。</div>
+<div class="back"><a href="#l5">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q20">
+<h3><b>Q20</b>　耦合波方程中"耦合"的含义？中心对称介质不能倍频如何体现？</h3>
+<div class="meta">★★ · 第 5 讲</div>
+<div class="ans">答：①每个频率场的变化率由另两个场的乘积驱动，三个波相互制约、能量互相转移，必须联立求解；②中心对称介质 χ⁽²⁾ ≡ 0 ⇒ d_eff = 0 ⇒ 方程右端源项为零 ⇒ dE₂/dz = 0，倍频场无法增长；③这从数学上重现了"偶阶效应为零"的结论。</div>
+<div class="back"><a href="#l5">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+</section>
+<section id="l6">
+<h2>第 6 讲　相位匹配<a class="up" href="#toc">↑ 目录</a></h2>
+<p class="sub">高消耗、双折射、I/II 类、角度与温度、QPM</p>
+<div class="kps"><b>知识点</b><ul>
+<li><i class="hot">高频</i><a href="#q24">Q24　为什么必须相位匹配</a><span class="st">★★★</span></li>
+<li><i class="hot">高频</i><a href="#q25">Q25　如何用双折射实现相</a><span class="st">★★★</span></li>
+<li><a href="#q26">Q26　写出负单轴晶体 I</a><span class="st">★★</span></li>
+<li><a href="#q27">Q27　角度匹配与温度匹配</a><span class="st">★★</span></li>
+<li><a href="#q28">Q28　什么是准相位匹配（</a><span class="st">★★</span></li>
+<li><a href="#q29">Q29　什么是走离效应</a><span class="st">★★</span></li>
+</ul></div>
+<article id="q24">
+<h3><span class="hot">高频 7</span><b>Q24</b>　为什么必须相位匹配？不匹配会怎样？</h3>
+<div class="meta">★★★ · 第 6 讲</div>
+<div class="ans">答：①正常色散下 n(2ω) &gt; n(ω) ⇒ Δk = (2ω/c)[n(2ω) − n(ω)] &gt; 0；②各点产生的倍频波相位差 Δkz 随 z 累积，到 L_c = π/Δk 时相差 π 而相消；③总场为 ∫e^(iΔkz)dz，强度出现 sinc²(ΔkL/2) 因子，随长度振荡、无法持续增长；④只有 Δk = 0 时各点同相叠加，I₂ ∝ L²，效率最高。</div>
+<div class="back"><a href="#l6">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q25">
+<h3><span class="hot">高频 8</span><b>Q25</b>　如何用双折射实现相位匹配？I 类与 II 类有什么区别？</h3>
+<div class="meta">★★★ · 第 6 讲</div>
+<div class="ans">答：①e 光折射率随波矢与光轴夹角变化：1/n_e²(θ) = cos²θ/n_o² + sin²θ/n_e²，可在 n_o 与 n_e 间连续调节；②选合适的 o/e 组合使 n(2ω) = n(ω)；③I 类：两基频光子偏振相同（负晶 o+o→e：n_e(2ω,θ) = n_o(ω)；正晶 e+e→o：n_o(2ω) = n_e(ω,θ)）；④II 类：两基频偏振正交（负晶 o+e→e：(1/2)[n_o(ω)+n_e(ω,θ)] = n_e(2ω,θ)），d_eff 与允许角不同。</div>
+<div class="back"><a href="#l6">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q26">
+<h3><b>Q26</b>　写出负单轴晶体 I 类匹配角公式，各量含义？</h3>
+<div class="meta">★★ · 第 6 讲</div>
+<div class="ans">答：①sin²θ_m = [n_o⁻²(ω) − n_o⁻²(2ω)]/[n_e⁻²(2ω) − n_o⁻²(2ω)]；②θ_m 为波矢与光轴夹角；③分子分母须同号，负晶（n_e&lt;n_o）＋正常色散（n(2ω)&gt;n(ω)）恰好满足；④KDP 对 1064 nm 的 θ_m ≈ 41°。</div>
+<div class="back"><a href="#l6">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q27">
+<h3><b>Q27</b>　角度匹配与温度匹配的优缺点？</h3>
+<div class="meta">★★ · 第 6 讲</div>
+<div class="ans">答：①角度匹配（临界）：转动晶体改变 θ，简单快速；但 θ≠90° 有走离、允许角小。②温度匹配（非临界，θ=90°）：走离为零、允许角大、可用长晶体；但需恒温炉、调谐慢、要求 dn/dT 合适（LiNbO₃）。③实际可先用角度粗调、再用温度精调。</div>
+<div class="back"><a href="#l6">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q28">
+<h3><b>Q28</b>　什么是准相位匹配（QPM）？有什么优点？</h3>
+<div class="meta">★★ · 第 6 讲</div>
+<div class="ans">答：①把铁电晶体自发极化方向周期性反转（周期 Λ），每过一个相干长度使 χ⁽²⁾ 变号，让"相位错误"的段落也贡献正能量；②等效条件：Δk = 2π/Λ（用倒格矢补偿失配）；③优点：可用晶体最大非线性系数（如 LiNbO₃ d₃₃）、无走离、可设计任意波长与带宽；④代表：PPLN，当前高效倍频与 OPO 的主流方案。</div>
+<div class="back"><a href="#l6">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q29">
+<h3><b>Q29</b>　什么是走离效应？对倍频有什么影响？</h3>
+<div class="meta">★★ · 第 6 讲</div>
+<div class="ans">答：①临界匹配（θ≠90°）时 e 光的波矢方向与坡印廷矢量方向不一致，夹角为走离角 ρ；②基频 o 光与倍频 e 光逐渐分离，重叠区减小，超过孔径长度 L_a = D/ρ 后不再有效产生倍频；③后果：效率下降、光束畸变、允许角变小；④对策：90° 非临界匹配、缩短晶体、或用 QPM（偏振一致无走离）。</div>
+<div class="back"><a href="#l6">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+</section>
+<section id="l7">
+<h2>第 7 讲　倍频技术<a class="up" href="#toc">↑ 目录</a></h2>
+<p class="sub">高斯光束、d_eff、允许量、腔内外、三种长度</p>
+<div class="kps"><b>知识点</b><ul>
+<li><a href="#q21">Q21　高斯光束聚焦一定能</a><span class="st">★★</span></li>
+<li><a href="#q22">Q22　什么是有效非线性系</a><span class="st">★★</span></li>
+<li><a href="#q23">Q23　腔内倍频与腔外倍频</a><span class="st">★★</span></li>
+</ul></div>
+<article id="q21">
+<h3><b>Q21</b>　高斯光束聚焦一定能提高倍频效率吗？什么是共聚焦？</h3>
+<div class="meta">★★ · 第 7 讲</div>
+<div class="ans">答：①短晶体（L ≪ Z₀ = πnw₀²/λ）时 η ∝ I₀L²，聚焦提高 I₀ 故有效；②但 Z₀ 随 w₀ 平方减小，当 L &gt; 2Z₀ 时光束在晶体内迅速发散，有效作用长度受限；③L = 2Z₀ 称共聚焦，此时 η ∝ P/L（与长度成正比，不再 L²）；④强聚焦还易损伤晶体、加剧走离，故存在最佳聚焦。</div>
+<div class="back"><a href="#l7">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q22">
+<h3><b>Q22</b>　什么是有效非线性系数？为什么它不等于手册上的 d 值？</h3>
+<div class="meta">★★ · 第 7 讲</div>
+<div class="ans">答：①d_eff = ê₃·d:ê₁ê₂，是 χ⁽²⁾ 张量在三个波实际偏振方向上的投影；②相位匹配条件锁定了 θ，故实际参与的只是与角度有关的某个组合，如 KDP I 类 d_eff = d₃₆sinθsin2φ；③因此 d_eff ≤ 最大分量，且随匹配方式与方位角改变（φ = 0 时为零）；④效率由 d_eff² 决定，选晶体要算匹配方式下的 d_eff。</div>
+<div class="back"><a href="#l7">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q23">
+<h3><b>Q23</b>　腔内倍频与腔外倍频有何区别？各适用什么场合？</h3>
+<div class="meta">★★ · 第 7 讲</div>
+<div class="ans">答：①腔外：晶体在腔外单次通过，简单、不引入腔内损耗，适合高功率脉冲激光（调 Q 固体激光器输出耦合 80%~90%，腔内外功率密度接近）；②腔内：腔内功率密度高 5~10 倍，适合连续低功率激光；③代价：晶体损耗使基频功率下降，热效应与双折射更严重，需优化输出耦合；④腔内追求"多次往返、单次低增益积累"，不是单次高转换。</div>
+<div class="back"><a href="#l7">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+</section>
+<section id="l8">
+<h2>第 8 讲　和频差频与参量<a class="up" href="#toc">↑ 目录</a></h2>
+<p class="sub">SFG/DFG、OPA、OPO、阈值、调谐</p>
+<div class="kps"><b>知识点</b><ul>
+<li><a href="#q30">Q30　和频与差频有什么区</a><span class="st">★★★</span></li>
+<li><i class="hot">高频</i><a href="#q31">Q31　OPA 与 OPO</a><span class="st">★★★</span></li>
+<li><a href="#q32">Q32　OPO 为什么能实</a><span class="st">★★★</span></li>
+<li><a href="#q33">Q33　比较单共振与双共振</a><span class="st">★★★</span></li>
+<li><a href="#q34">Q34　为什么和频效率可以</a><span class="st">★★</span></li>
+</ul></div>
+<article id="q30">
+<h3><b>Q30</b>　和频与差频有什么区别？各举一个应用。</h3>
+<div class="meta">★★★ · 第 8 讲</div>
+<div class="ans">答：①和频 ω₃ = ω₁+ω₂，两个低频光子合成高频光子，实现上转换；应用：红外上转换探测与成像（1.06 μm 泵浦 + 10.6 μm → 0.96 μm）。②差频 ω₃ = ω₁−ω₂，高频光子分裂为中频＋低频；应用：产生中远红外、太赫兹（515 nm 与染料激光差频得 2.2~4.2 μm）。③两者都需能量与动量守恒，η ∝ d²L²I。</div>
+<div class="back"><a href="#l8">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q31">
+<h3><span class="hot">高频 9</span><b>Q31</b>　OPA 与 OPO 有什么区别？</h3>
+<div class="meta">★★★ · 第 8 讲</div>
+<div class="ans">答：①OPA：参量放大器，需外部注入信号光，无谐振腔，单次通过增益 G = cosh²(gz)，大信号指数增长；②OPO：把晶体放入谐振腔，不需要外部信号光，以自发辐射噪声起振，多次往返使增益超过损耗（阈值）后形成稳定输出；③本质：OPO = OPA ＋ 正反馈（谐振腔）；④OPO 输出可调谐、相干性好。</div>
+<div class="back"><a href="#l8">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q32">
+<h3><b>Q32</b>　OPO 为什么能实现可调谐输出？</h3>
+<div class="meta">★★★ · 第 8 讲</div>
+<div class="ans">答：①输出必须同时满足 ω_p = ω_s+ω_i 与 k_p = k_s+k_i；②相位匹配依赖折射率，而 n_e 随 θ 与 T 变化；③改变 θ（角度调谐）或 T（温度调谐）就改变了满足两条件的频率对；④故 ω_s、ω_i 连续可调，而激光器频率由能级决定、不可调；⑤简并点 ω_s = ω_i = ω_p/2 处调谐曲线最陡、带宽最大。</div>
+<div class="back"><a href="#l8">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q33">
+<h3><b>Q33</b>　比较单共振与双共振 OPO。</h3>
+<div class="meta">★★★ · 第 8 讲</div>
+<div class="ans">答：①双共振：信号与闲频同时谐振，阈值低（低 1~2 个数量级），但模式竞争导致跳模、功率不稳甚至熄火，调谐困难；②单共振：只谐振一个波，阈值高（∝(1−R)），但输出稳定、无跳模、调谐范围宽、线宽可控；③阈值结构：DRO ∝ (1−R₁)(1−R₂)/(d²L²)，SRO ∝ (1−R)/(d²L²)；④实用以 SRO 为主。</div>
+<div class="back"><a href="#l8">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q34">
+<h3><b>Q34</b>　为什么和频效率可以大于 1，差频不能？</h3>
+<div class="meta">★★ · 第 8 讲</div>
+<div class="ans">答：①效率以弱信号光为基准；②和频中一个 ω₁ 光子变成一个 ω₃ 光子，能量增大 ω₃/ω₁ 倍，故 η_max = ω₃/ω₁ &gt; 1（光子数守恒）；③差频中一个高频光子分裂成两个低频光子，输出总能量不超过输入，故 η &lt; 1；④两者都不违反能量守恒。</div>
+<div class="back"><a href="#l8">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+</section>
+<section id="l9">
+<h2>第 9 讲　四波耦合与相位共轭<a class="up" href="#toc">↑ 目录</a></h2>
+<p class="sub">THG、FWM、DFWM、OPC</p>
+<div class="kps"><b>知识点</b><ul>
+<li><i class="hot">高频</i><a href="#q35">Q35　三阶非线性效应与二</a><span class="st">★★★</span></li>
+<li><a href="#q36">Q36　为什么三次谐波难以</a><span class="st">★★★</span></li>
+<li><a href="#q37">Q37　什么是相位共轭波</a><span class="st">★★★</span></li>
+<li><a href="#q38">Q38　简述简并四波混频产</a><span class="st">★★</span></li>
+<li><a href="#q39">Q39　相位共轭有哪些应用</a><span class="st">★★</span></li>
+<li><a href="#q40">Q40　四波混频与全息术有</a><span class="st">★</span></li>
+</ul></div>
+<article id="q35">
+<h3><span class="hot">高频 10</span><b>Q35</b>　三阶非线性效应与二阶有哪些主要区别？</h3>
+<div class="meta">★★★ · 第 9 讲</div>
+<div class="ans">答：①参与光场：二阶 3 个（2 入 1 出），三阶 4 个（3 入 1 出）；②对称性：χ⁽²⁾ 只在非中心对称介质非零，χ⁽³⁾ 任何介质都有；③强度：χ⁽³⁾ 比 χ⁽²⁾ 弱几个数量级（≈1/E_原子）；④现象：三阶既有参量（THG、FWM、OPC）又有非参量（SA、TPA、SRS、光克尔）；⑤相位匹配：三阶色散失配更大，更难满足。</div>
+<div class="back"><a href="#l9">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q36">
+<h3><b>Q36</b>　为什么三次谐波难以实现？有哪些解决办法？</h3>
+<div class="meta">★★★ · 第 9 讲</div>
+<div class="ans">答：①相位匹配难：正常色散使 n(3ω) 明显大于 n(ω)，一般晶体双折射不足以补偿（方解石是唯一可直接匹配的晶体）；②η ∝ I³，需极高光强，超过晶体损伤阈值；③三倍频输出多在紫外，晶体强吸收；④办法：改用气体/金属蒸汽（损伤阈值高、透明范围宽、可共振增强）、用缓冲气体补偿色散（Rb:Xe、Cd:Ar）、双光子/三光子共振增强、工程上"先倍频再和频"（1064→532→355 nm）。</div>
+<div class="back"><a href="#l9">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q37">
+<h3><b>Q37</b>　什么是相位共轭波？它有哪些奇特性质？</h3>
+<div class="meta">★★★ · 第 9 讲</div>
+<div class="ans">答：①定义：复振幅为入射波复共轭的波，E_c ∝ E*，相当于时间反演；②传播方向相反（k → −k），波前空间分布镜面对称；③再经过同一畸变介质时相位畸变自动抵消，恢复原始波前（普通镜面不能）；④可自动回聚到光源点，实现无透镜成像；⑤与入射波在振幅、相位、偏振三方面互为时间反演。</div>
+<div class="back"><a href="#l9">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q38">
+<h3><b>Q38</b>　简述简并四波混频产生相位共轭波的机理。</h3>
+<div class="meta">★★ · 第 9 讲</div>
+<div class="ans">答：①两束反向强泵浦 k₁、k₂ 与探测光 k₃ 在介质中作用；②k₃ 与 k₂ 干涉形成周期性光强分布，经 χ⁽³⁾（实数）转为折射率周期分布，即"相位栅"（Λ = λ/[2n sin(θ/2)]）；③泵浦 k₁ 被该光栅布拉格衍射，产生 k₄ = k₁+k₂−k₃，方向与 k₃ 相反、相位为其复共轭；④可视为实时（动态）全息过程，反射率 R = tan²(｜κ｜L)。</div>
+<div class="back"><a href="#l9">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q39">
+<h3><b>Q39</b>　相位共轭有哪些应用？</h3>
+<div class="meta">★★ · 第 9 讲</div>
+<div class="ans">答：①激光系统波前畸变矫正（热畸变、退偏、材料缺陷），提高光束质量；②脉冲压缩；③无透镜成像与光刻；④大气湍流等随机相位扰动的实时补偿（地空通信、激光打靶跟踪、光镊）；⑤光通信色散补偿与波长变换；⑥光纤陀螺；⑦光计算与图像处理（逻辑运算、图像加减、矩阵运算）。</div>
+<div class="back"><a href="#l9">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q40">
+<h3><b>Q40</b>　四波混频与全息术有何异同？</h3>
+<div class="meta">★ · 第 9 讲</div>
+<div class="ans">答：①相同：都基于两束光干涉形成空间周期分布（光栅），再用另一束光读取；②不同 1：全息要求参考光与信号光同频才能形成稳定光栅，四波混频不要求；③不同 2：全息要求偏振相同，四波混频只要求偏振有重叠；④不同 3：全息是非实时的"记录—再现"，DFWM 是实时动态光栅；⑤DFWM 还须满足相位匹配与振幅动态平衡条件。</div>
+<div class="back"><a href="#l9">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+</section>
+<section id="l10">
+<h2>第 10 讲　光克尔效应<a class="up" href="#toc">↑ 目录</a></h2>
+<p class="sub">SPM/XPM、自聚焦、临界功率、超连续</p>
+<div class="kps"><b>知识点</b><ul>
+<li><i class="hot">高频</i><a href="#q41">Q41　什么是光克尔效应</a><span class="st">★★★</span></li>
+<li><a href="#q42">Q42　SPM 与 XPM</a><span class="st">★★★</span></li>
+<li><a href="#q43">Q43　说明自聚焦的物理过</a><span class="st">★★★</span></li>
+<li><a href="#q44">Q44　稳态</a><span class="st">★★</span></li>
+<li><a href="#q45">Q45　超连续谱是如何产生</a><span class="st">★★</span></li>
+</ul></div>
+<article id="q41">
+<h3><span class="hot">高频 11</span><b>Q41</b>　什么是光克尔效应？物理机制有哪些？</h3>
+<div class="meta">★★★ · 第 10 讲</div>
+<div class="ans">答：①定义：光电场直接引起折射率变化，Δn = n₂I ∝ E²，源于 χ⁽³⁾ 实部；②机制：电子云畸变（fs，瞬时）、分子空间再分布/取向（ps）、电致伸缩（ns）、热致折射率变化（μs~ms）、非线性电极化（瞬时）；③规律：n₂ 越大响应越慢；④超快开关靠电子云畸变，热致非线性虽强但慢。</div>
+<div class="back"><a href="#l10">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q42">
+<h3><b>Q42</b>　SPM 与 XPM 有什么区别？</h3>
+<div class="meta">★★★ · 第 10 讲</div>
+<div class="ans">答：①SPM：光自身强度改变自身折射率，Δφ = (2π/λ)n₂IL，导致频谱展宽（δω = −dΔφ/dt），单束光即可；②XPM：泵浦光改变信号光感受到的折射率，Δn ∝ ｜E_p｜²，表现为信号光附加相移与偏振态变化（光致双折射）；③XPM 两偏振方向系数比 2:1；④应用：SPM 做超连续谱，XPM 做光克尔开关（Δφ = π 时偏振转 90°）。</div>
+<div class="back"><a href="#l10">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q43">
+<h3><b>Q43</b>　说明自聚焦的物理过程，写出临界功率。</h3>
+<div class="meta">★★★ · 第 10 讲</div>
+<div class="ans">答：①n₂ &gt; 0 时高斯光束中心强、折射率大，边缘弱、折射率小，介质等效为正的渐变折射率透镜；②波前中心传播慢、边缘快，向入口方向凹陷，光束会聚；③与衍射竞争：自聚焦 &gt; 衍射则成焦，平衡则自陷；④临界功率 P_c = λ²/(8πn₀n₂)，只有 P &gt; P_c 才可能自聚焦；n₂ 越大、波长越短，P_c 越小；⑤n₂ &lt; 0 时相反，为自散焦。</div>
+<div class="back"><a href="#l10">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q44">
+<h3><b>Q44</b>　稳态、准稳态、瞬态自聚焦有什么区别？</h3>
+<div class="meta">★★ · 第 10 讲</div>
+<div class="ans">答：①按脉宽 τ 与响应时间 τ_r 区分；②τ ≫ τ_r（连续/长脉冲）：Δn 瞬时跟随，焦距与焦斑稳定 → 稳态；③τ 略大于 τ_r：Δn 随瞬时功率变化，焦点随时间移动 → 准稳态；④τ ≲ τ_r：Δn 跟不上场变化，前后沿经历不同 Δn，形成喇叭形动态自陷 → 瞬态。</div>
+<div class="back"><a href="#l10">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q45">
+<h3><b>Q45</b>　超连续谱是如何产生的？</h3>
+<div class="meta">★★ · 第 10 讲</div>
+<div class="ans">答：①强飞秒脉冲在介质中自聚焦形成细丝；②SPM 使相位随时间剧变，δω = −dΔφ/dt，产生大量新频率；③配合群速度色散、高阶色散与受激散射，谱宽可达数百纳米甚至一个倍频程；④特征：频谱准周期结构，远场出现中心对称的亮暗同心环（空间自相位调制）。</div>
+<div class="back"><a href="#l10">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+</section>
+<section id="l11">
+<h2>第 11 讲　非线性光吸收<a class="up" href="#toc">↑ 目录</a></h2>
+<p class="sub">SA/RSA/TPA、五能级、光限幅</p>
+<div class="kps"><b>知识点</b><ul>
+<li><i class="hot">高频</i><a href="#q46">Q46　饱和吸收与反饱和吸</a><span class="st">★★★</span></li>
+<li><a href="#q47">Q47　什么是双光子吸收</a><span class="st">★★★</span></li>
+<li><a href="#q48">Q48　说明光限幅器的工作</a><span class="st">★★</span></li>
+<li><a href="#q49">Q49　为什么非线性吸收属</a><span class="st">★★</span></li>
+<li><a href="#q50">Q50　非线性吸收与非线性</a><span class="st">★★</span></li>
+</ul></div>
+<article id="q46">
+<h3><span class="hot">高频 12</span><b>Q46</b>　饱和吸收与反饱和吸收的机制有何不同？</h3>
+<div class="meta">★★★ · 第 11 讲</div>
+<div class="ans">答：①SA：基态→第一激发态单光子吸收，强光把基态粒子抽空，可吸收粒子减少，α 随 I 增大而<strong>减小</strong>，最终漂白透明，α = α₀/(1+I/I_s)；②RSA：激发态→更高激发态吸收，且激发态吸收截面大于基态，强光把粒子抽运到激发态后吸收<strong>增强</strong>，α 随 I 增大而增大；③前者"越照越透"，后者"越照越暗"；④两者都用于光开关与光限幅，但机理相反。</div>
+<div class="back"><a href="#l11">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q47">
+<h3><b>Q47</b>　什么是双光子吸收？特点与应用？</h3>
+<div class="meta">★★★ · 第 11 讲</div>
+<div class="ans">答：①介质同时吸收两个光子，电子经虚能级从基态跃迁到激发态，条件是 ω₁+ω₂ 接近某跃迁频率；②α = α₀ + βI，dI/dz = −(α₀+βI)I，α₀≈0 时 T = 1/(1+βI₀L)；③三阶、非参量过程；④弱光下极弱，只在强光（fs/ps 脉冲、强聚焦）下显著，可实现"只在焦点处吸收"的三维选择性；⑤应用：双光子显微、双光子聚合 3D 打印、光限幅、自相关测脉宽、三维光存储。</div>
+<div class="back"><a href="#l11">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q48">
+<h3><b>Q48</b>　说明光限幅器的工作原理。</h3>
+<div class="meta">★★ · 第 11 讲</div>
+<div class="ans">答：①利用反饱和吸收或 TPA：弱光时 α≈α₀、高透，强光时激发态吸收增强（或 βI 项增大），输出被钳制在安全阈值以下；②保护人眼与探测器免受激光损伤；③要求：激发态/基态吸收截面比大、响应快、损伤阈值高；④另有非线性光栅型限幅器（两块石英光栅＋非线性有机液体，强光下折射率改变使光偏离光阑）。</div>
+<div class="back"><a href="#l11">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q49">
+<h3><b>Q49</b>　为什么非线性吸收属于非参量过程？</h3>
+<div class="meta">★★ · 第 11 讲</div>
+<div class="ans">答：①吸收时光子能量转化为介质内部激发能（电子跃迁、热）；②介质终态不同于初态，能量在光场与介质间交换，而非纯光场间转移；③因此不要求相位匹配，属非参量过程（与 SRS、SBS 同类）；④与倍频、参量放大的"介质只做促媒"形成对照。</div>
+<div class="back"><a href="#l11">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+<article id="q50">
+<h3><b>Q50</b>　非线性吸收与非线性折射有什么联系？</h3>
+<div class="meta">★★ · 第 11 讲</div>
+<div class="ans">答：①分别是 χ⁽³⁾ 虚部与实部的表现；②通过 KK 关系相互关联：吸收谱变化必伴折射率变化（饱和吸收↔饱和折射，反饱和吸收↔反饱和折射）；③实验上常由 Z 扫描测 β，再经 KK 求 n₂，进而算 χ⁽³⁾；④弱光极限下回到光克尔公式 Δn = n₂I。</div>
+<div class="back"><a href="#l11">↑ 本讲知识点</a><a href="#toc">↑ 目录</a></div>
+</article>
+</section>
+<section id="mcq"><h2>选择题 60 题<a class="up" href="#toc">↑ 目录</a></h2>
+<p class="sub">题干 + 选项 + 答案；按讲次分组。</p>
+<div class="kps"><b>跳转</b><ul>
+<li><a href="#g1">第 1—2 讲（1—10）</a></li>
+<li><a href="#g11">第 3—4 讲（11—23）</a></li>
+<li><a href="#g24">第 5 讲（24—30）</a></li>
+<li><a href="#g31">第 6—7 讲（31—45）</a></li>
+<li><a href="#g46">第 8 讲（46—53）</a></li>
+<li><a href="#g54">第 9—11 讲（54—60）</a></li>
+</ul></div>
+<h4 id="g1">第 1—2 讲</h4>
+<article id="m1" class="qa"><h3><b>1.</b>　非线性光学诞生的标志是</h3><div class="opts">A. 1960 年激光器　B. 1961 年 Franken 倍频　C. 1965 年 Bloembergen 专著　D. 1981 年诺贝尔奖</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m2" class="qa"><h3><b>2.</b>　下列不属于二阶非线性效应的是</h3><div class="opts">A. 和频　B. 差频　C. 三倍频　D. 光学整流</div><div class="ans small">答案　<b class="key">C</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m3" class="qa"><h3><b>3.</b>　下列属于非参量过程的是</h3><div class="opts">A. SHG　B. OPO　C. 受激拉曼散射　D. DFG</div><div class="ans small">答案　<b class="key">C</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m4" class="qa"><h3><b>4.</b>　非线性效应随阶数升高而减弱，根源是</h3><div class="opts">A. 频率失配　B. 高阶极化率依次减小约 1/E_原子　C. 介质吸收　D. 相位匹配困难</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m5" class="qa"><h3><b>5.</b>　下列介质中能产生二次谐波的是</h3><div class="opts">A. 水　B. 玻璃　C. KDP 晶体　D. 空气</div><div class="ans small">答案　<b class="key">C</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m6" class="qa"><h3><b>6.</b>　关于 χ⁽³⁾，正确的是</h3><div class="opts">A. 只在非中心对称介质存在　B. 任何介质都存在　C. 只存在于晶体　D. 只在共振时存在</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m7" class="qa"><h3><b>7.</b>　主动非线性效应指</h3><div class="opts">A. 光与介质无能量交换　B. 介质参量随光强改变　C. 只改变频率　D. 只发生在气体中</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m8" class="qa"><h3><b>8.</b>　下列效应中不需要相位匹配的是</h3><div class="opts">A. THG　B. FWM　C. 双光子吸收　D. OPO</div><div class="ans small">答案　<b class="key">C</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m9" class="qa"><h3><b>9.</b>　"强光"的判据是</h3><div class="opts">A. 功率大于 1 W　B. 光电场与原子内场可比　C. 光子数大于 10²⁰　D. 脉宽小于 1 ps</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m10" class="qa"><h3><b>10.</b>　下列属于被动（参量）非线性效应的是</h3><div class="opts">A. 自聚焦　B. 反饱和吸收　C. 光参量放大　D. 饱和吸收</div><div class="ans small">答案　<b class="key">C</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<h4 id="g11">第 3—4 讲</h4>
+<article id="m11" class="qa"><h3><b>11.</b>　二阶非线性极化率张量的分量个数是</h3><div class="opts">A. 9　B. 18　C. 27　D. 81</div><div class="ans small">答案　<b class="key">C</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m12" class="qa"><h3><b>12.</b>　χ⁽³⁾ 是</h3><div class="opts">阶张量　A. 2　B. 3　C. 4　D. 5</div><div class="ans small">答案　<b class="key">C</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m13" class="qa"><h3><b>13.</b>　Kleinman 对称性成立的条件是</h3><div class="opts">A. 强光入射　B. 频率远离共振且无损耗　C. 中心对称介质　D. 各向同性介质</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m14" class="qa"><h3><b>14.</b>　χ⁽²⁾ 经 Kleinman 对称性后独立元个数为</h3><div class="opts">A. 27　B. 18　C. 10　D. 3</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m15" class="qa"><h3><b>15.</b>　晶体宏观物理性质由</h3><div class="opts">决定　A. 230 空间群　B. 32 点群　C. 7 晶系　D. 14 布拉菲格子</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m16" class="qa"><h3><b>16.</b>　KDP（D₂d）的 χ⁽²⁾ 独立元个数是</h3><div class="opts">A. 1　B. 2　C. 3　D. 6</div><div class="ans small">答案　<b class="key">C</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m17" class="qa"><h3><b>17.</b>　d 与 χ⁽²⁾ 的关系是</h3><div class="opts">A. d = χ⁽²⁾　B. d = χ⁽²⁾/2　C. d = 2χ⁽²⁾　D. d = χ⁽²⁾/4</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m18" class="qa"><h3><b>18.</b>　真实性条件表明</h3><div class="opts">A. χ 为纯虚数　B. χ(−ω) = χ*(ω)　C. χ 与频率无关　D. χ 为实数</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m19" class="qa"><h3><b>19.</b>　本征置换对称性的作用是</h3><div class="opts">A. 减少独立元　B. 使相等元素合并书写，不减独立元　C. 使张量全对称　D. 使 χ 为实数</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m20" class="qa"><h3><b>20.</b>　洛伦兹模型中 χ⁽¹⁾ 的虚部对应</h3><div class="opts">A. 折射率　B. 吸收系数　C. 群速度　D. 非线性系数</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m21" class="qa"><h3><b>21.</b>　反常色散出现的波段必定</h3><div class="opts">A. 透明　B. 强吸收　C. 非线性强　D. 无双折射</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m22" class="qa"><h3><b>22.</b>　KK 关系的物理基础是</h3><div class="opts">A. 能量守恒　B. 因果律　C. 动量守恒　D. 时间反演对称性</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m23" class="qa"><h3><b>23.</b>　微观极化率 α 与 χ⁽¹⁾ 的关系是</h3><div class="opts">A. χ⁽¹⁾ = Nα　B. χ⁽¹⁾ = Nα/ε₀　C. χ⁽¹⁾ = α/N　D. χ⁽¹⁾ = ε₀Nα</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<h4 id="g24">第 5 讲</h4>
+<article id="m24" class="qa"><h3><b>24.</b>　三波耦合方程中相位失配因子为</h3><div class="opts">A. k₁+k₂+k₃　B. k₃−k₁−k₂　C. k₁−k₂　D. 2k₁−k₂</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m25" class="qa"><h3><b>25.</b>　相位匹配时倍频光强与晶体长度的关系是</h3><div class="opts">A. 正比　B. 平方正比　C. 三次方　D. 无关</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m26" class="qa"><h3><b>26.</b>　相干长度 L_c 等于</h3><div class="opts">A. π/Δk　B. 2π/Δk　C. Δk/π　D. λ/Δk</div><div class="ans small">答案　<b class="key">A</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m27" class="qa"><h3><b>27.</b>　倍频效率与 d_eff 的关系是</h3><div class="opts">A. 正比　B. 平方正比　C. 反比　D. 无关</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m28" class="qa"><h3><b>28.</b>　晶体长度等于 2 倍相干长度且失配时，倍频效率</h3><div class="opts">A. 最大　B. 为零　C. 一半　D. 无法判断</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m29" class="qa"><h3><b>29.</b>　Manley-Rowe 关系表明</h3><div class="opts">A. 介质吸收能量　B. 光子按 1:1:1 交换　C. 效率恒为 1　D. 相位必须失配</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m30" class="qa"><h3><b>30.</b>　三波耦合方程右端源项是</h3><div class="opts">A. 一个场的平方　B. 另两个场的乘积　C. 场的一阶导　D. 常数</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<h4 id="g31">第 6—7 讲</h4>
+<article id="m31" class="qa"><h3><b>31.</b>　共焦参数 Z₀ 等于</h3><div class="opts">A. πw₀²/λ　B. πnw₀²/λ　C. 2πw₀/λ　D. λ/(πnw₀²)</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m32" class="qa"><h3><b>32.</b>　共聚焦条件下倍频效率与长度的关系是</h3><div class="opts">A. 正比　B. 平方正比　C. 无关　D. 反比</div><div class="ans small">答案　<b class="key">A</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m33" class="qa"><h3><b>33.</b>　孔径长度的表达式是</h3><div class="opts">A. D·ρ　B. D/ρ　C. ρ/D　D. 1/(Dρ)</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m34" class="qa"><h3><b>34.</b>　KDP I 类匹配时 d_eff 与方位角的关系是</h3><div class="opts">A. cos2φ　B. sin2φ　C. 与 φ 无关　D. tanφ</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m35" class="qa"><h3><b>35.</b>　下列不属于限制晶体长度因素的是</h3><div class="opts">A. 有效倍频长度　B. 相干长度　C. 孔径长度　D. 普朗克长度</div><div class="ans small">答案　<b class="key">D</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m36" class="qa"><h3><b>36.</b>　负单轴晶体满足</h3><div class="opts">A. n_e &gt; n_o　B. n_e &lt; n_o　C. n_e = n_o　D. 与方向无关</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m37" class="qa"><h3><b>37.</b>　光沿光轴传播时</h3><div class="opts">A. 双折射最大　B. 不发生双折射　C. n_e 最小　D. 只有 e 光</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m38" class="qa"><h3><b>38.</b>　I 类相位匹配的两基频光偏振</h3><div class="opts">A. 正交　B. 相同　C. 圆偏振　D. 无要求</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m39" class="qa"><h3><b>39.</b>　温度匹配又称</h3><div class="opts">A. 临界匹配　B. 非临界匹配　C. 准相位匹配　D. 角度匹配</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m40" class="qa"><h3><b>40.</b>　对负单轴晶体 I 类匹配，正确的是</h3><div class="opts">A. n_o(2ω) = n_e(ω,θ)　B. n_e(2ω,θ) = n_o(ω)　C. n_e(ω,θ) = n_e(2ω)　D. n_o(ω) = n_o(2ω)</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m41" class="qa"><h3><b>41.</b>　准相位匹配通过</h3><div class="opts">补偿相位失配　A. 双折射　B. 周期性反转 χ⁽²⁾ 符号　C. 改变温度　D. 增大光强</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m42" class="qa"><h3><b>42.</b>　基波高消耗时倍频效率随长度的规律是</h3><div class="opts">A. 线性　B. 平方　C. tanh²　D. 指数</div><div class="ans small">答案　<b class="key">C</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m43" class="qa"><h3><b>43.</b>　有效倍频长度与增益系数的关系是</h3><div class="opts">A. Γ　B. 1/Γ　C. Γ²　D. 2π/Γ</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m44" class="qa"><h3><b>44.</b>　走离效应产生的根源是</h3><div class="opts">A. 色散　B. 双折射　C. 吸收　D. 衍射</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m45" class="qa"><h3><b>45.</b>　判断晶体能否用于倍频，首要看</h3><div class="opts">A. 是否透明　B. 是否非中心对称　C. 是否单轴　D. 是否易生长</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<h4 id="g46">第 8 讲</h4>
+<article id="m46" class="qa"><h3><b>46.</b>　OPA 中闲频光频率满足</h3><div class="opts">A. ω_i = ω_p+ω_s　B. ω_i = ω_p−ω_s　C. ω_i = ω_s−ω_p　D. ω_i = ω_p/2</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m47" class="qa"><h3><b>47.</b>　和频过程实现的是</h3><div class="opts">A. 频率上转换　B. 频率下转换　C. 相位共轭　D. 饱和吸收</div><div class="ans small">答案　<b class="key">A</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m48" class="qa"><h3><b>48.</b>　OPO 与激光器的根本区别是</h3><div class="opts">A. 无需增益介质　B. 振荡频率由泵浦频率与相位匹配决定　C. 不需谐振腔　D. 输出为脉冲</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m49" class="qa"><h3><b>49.</b>　简并 OPO 的输出频率为</h3><div class="opts">A. ω_p　B. 2ω_p　C. ω_p/2　D. ω_p/3</div><div class="ans small">答案　<b class="key">C</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m50" class="qa"><h3><b>50.</b>　单共振 OPO 的阈值比双共振</h3><div class="opts">A. 低　B. 高　C. 相同　D. 无关</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m51" class="qa"><h3><b>51.</b>　OPO 角度调谐通过改变</h3><div class="opts">实现　A. 泵浦功率　B. 波矢与光轴夹角　C. 晶体长度　D. 腔长</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m52" class="qa"><h3><b>52.</b>　和频效率的上限是</h3><div class="opts">A. 1　B. ω₃/ω₁　C. ω₁/ω₃　D. 无穷</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m53" class="qa"><h3><b>53.</b>　下列过程可产生中远红外的是</h3><div class="opts">A. SHG　B. SFG　C. DFG　D. THG</div><div class="ans small">答案　<b class="key">C</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<h4 id="g54">第 9—11 讲</h4>
+<article id="m54" class="qa"><h3><b>54.</b>　三次谐波的频率关系是</h3><div class="opts">A. ω₃=ω₁+ω₂　B. ω₃=3ω　C. ω₃=ω/3　D. ω₃=2ω</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m55" class="qa"><h3><b>55.</b>　相位共轭波的复振幅满足</h3><div class="opts">A. E_c = E　B. E_c = −E　C. E_c = E*　D. E_c = 2E</div><div class="ans small">答案　<b class="key">C</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m56" class="qa"><h3><b>56.</b>　产生后向相位共轭波最典型的构型是</h3><div class="opts">A. 前向 DFWM　B. 后向 DFWM　C. 三波混频　D. SHG</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m57" class="qa"><h3><b>57.</b>　自聚焦发生的条件是</h3><div class="opts">A. n₂&lt;0　B. n₂&gt;0 且 P&gt;P_c　C. P&lt;P_c　D. 与 n₂ 无关</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m58" class="qa"><h3><b>58.</b>　下列机制中响应最快的是</h3><div class="opts">A. 热效应　B. 电致伸缩　C. 分子取向　D. 电子云畸变</div><div class="ans small">答案　<b class="key">D</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m59" class="qa"><h3><b>59.</b>　光学相位共轭属于</h3><div class="opts">A. 二阶参量过程　B. 三阶参量过程　C. 三阶非参量过程　D. 线性效应</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="m60" class="qa"><h3><b>60.</b>　双光子吸收中 α 与光强的关系是</h3><div class="opts">A. α=α₀　B. α=α₀+βI　C. α=α₀/(1+I/I_s)　D. α ∝ I²</div><div class="ans small">答案　<b class="key">B</b></div><div class="back"><a href="#mcq">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+</section>
+<section id="tf"><h2>判断题 30 道<a class="up" href="#toc">↑ 目录</a></h2>
+<p class="sub">陈述 + 判断 + 错因；按讲次。</p>
+<div class="kps"><b>跳转</b><ul>
+<li><a href="#tl1">第 1 讲</a></li>
+<li><a href="#tl3">第 3 讲</a></li>
+<li><a href="#tl5">第 5 讲</a></li>
+<li><a href="#tl6">第 6 讲</a></li>
+<li><a href="#tl7">第 7 讲</a></li>
+<li><a href="#tl8">第 8 讲</a></li>
+<li><a href="#tl9">第 9 讲</a></li>
+<li><a href="#tl10">第 10 讲</a></li>
+<li><a href="#tl11">第 11 讲</a></li>
+</ul></div>
+<h4 id="tl1">第 1 讲</h4>
+<article id="t1" class="qa"><h3><b>1.</b>　非线性光学中折射率只与频率有关</h3><div class="ans small">✘ <b class="no">错误</b>　还与光强有关：n = n₀+n₂I</div><div class="back"><a href="#tf">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="t2" class="qa"><h3><b>2.</b>　参量过程中介质不感生实质激发</h3><div class="ans small">✔ <b class="ok">正确</b>　原子回到初态，只做"促媒"</div><div class="back"><a href="#tf">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<h4 id="tl3">第 3 讲</h4>
+<article id="t3" class="qa"><h3><b>3.</b>　中心对称介质中 χ⁽²⁾ 恒为零</h3><div class="ans small">✔ <b class="ok">正确</b>　偶阶全零，奇阶可存</div><div class="back"><a href="#tf">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="t4" class="qa"><h3><b>4.</b>　本征置换对称性可以减少独立张量元</h3><div class="ans small">✘ <b class="no">错误</b>　不减少，只说明哪些元相等</div><div class="back"><a href="#tf">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<h4 id="tl5">第 5 讲</h4>
+<article id="t5" class="qa"><h3><b>5.</b>　非参量过程只出现在高阶非线性极化中</h3><div class="ans small">✔ <b class="ok">正确</b>　二阶无典型非参量过程</div><div class="back"><a href="#tf">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="t6" class="qa"><h3><b>6.</b>　倍频光强与基频光强成正比</h3><div class="ans small">✘ <b class="no">错误</b>　平方正比（两光子合成一光子）</div><div class="back"><a href="#tf">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="t7" class="qa"><h3><b>7.</b>　Δk ≠ 0 时倍频光强随长度单调增加</h3><div class="ans small">✘ <b class="no">错误</b>　周期性振荡，sinc² 包络</div><div class="back"><a href="#tf">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<h4 id="tl6">第 6 讲</h4>
+<article id="t8" class="qa"><h3><b>8.</b>　角度匹配中 θ = 90° 时走离为零</h3><div class="ans small">✔ <b class="ok">正确</b>　即非临界匹配</div><div class="back"><a href="#tf">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="t9" class="qa"><h3><b>9.</b>　θ = 0° 时最容易实现相位匹配</h3><div class="ans small">✘ <b class="no">错误</b>　沿光轴无双折射，n_e = n_o</div><div class="back"><a href="#tf">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="t10" class="qa"><h3><b>10.</b>　I 类匹配要求两基频光偏振正交</h3><div class="ans small">✘ <b class="no">错误</b>　I 类同偏振，II 类正交</div><div class="back"><a href="#tf">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="t11" class="qa"><h3><b>11.</b>　负单轴晶体 n_e &lt; n_o</h3><div class="ans small">✔ <b class="ok">正确</b>　KDP、BBO、方解石</div><div class="back"><a href="#tf">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="t12" class="qa"><h3><b>12.</b>　温度匹配需要恒温控制，但允许角大</h3><div class="ans small">✔ <b class="ok">正确</b>　非临界匹配的代价</div><div class="back"><a href="#tf">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="t13" class="qa"><h3><b>13.</b>　准相位匹配可用晶体最大非线性系数 d₃₃</h3><div class="ans small">✔ <b class="ok">正确</b>　且无走离，PPLN 为代表</div><div class="back"><a href="#tf">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<h4 id="tl7">第 7 讲</h4>
+<article id="t14" class="qa"><h3><b>14.</b>　晶体越长倍频效率一定越高</h3><div class="ans small">✘ <b class="no">错误</b>　受 L_eff、L_c、L_a 限制</div><div class="back"><a href="#tf">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="t15" class="qa"><h3><b>15.</b>　相位匹配时效率 ∝ L²，共聚焦时 ∝ L</h3><div class="ans small">✔ <b class="ok">正确</b>　束腰随长度放大导致饱和</div><div class="back"><a href="#tf">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="t16" class="qa"><h3><b>16.</b>　腔内倍频一定比腔外倍频输出高</h3><div class="ans small">✘ <b class="no">错误</b>　基频损耗增大可能使输出下降</div><div class="back"><a href="#tf">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<h4 id="tl8">第 8 讲</h4>
+<article id="t17" class="qa"><h3><b>17.</b>　和频效率可以大于 1</h3><div class="ans small">✔ <b class="ok">正确</b>　按信号光算，上限 ω₃/ω₁</div><div class="back"><a href="#tf">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="t18" class="qa"><h3><b>18.</b>　差频效率可以大于 1</h3><div class="ans small">✘ <b class="no">错误</b>　高频光子分裂，总能量不增</div><div class="back"><a href="#tf">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="t19" class="qa"><h3><b>19.</b>　OPA 不需要外部信号光</h3><div class="ans small">✘ <b class="no">错误</b>　需要；不需要的是 OPO</div><div class="back"><a href="#tf">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="t20" class="qa"><h3><b>20.</b>　OPO 的振荡频率与泵浦频率无关</h3><div class="ans small">✘ <b class="no">错误</b>　恰由泵浦频率与相位匹配决定</div><div class="back"><a href="#tf">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="t21" class="qa"><h3><b>21.</b>　简并 OPO 输出 ω_s = ω_i = ω_p/2</h3><div class="ans small">✔ <b class="ok">正确</b>　此处调谐曲线最陡、带宽最大</div><div class="back"><a href="#tf">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="t22" class="qa"><h3><b>22.</b>　双共振 OPO 阈值低但易跳模、熄火</h3><div class="ans small">✔ <b class="ok">正确</b>　单共振稳定但阈值高</div><div class="back"><a href="#tf">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<h4 id="tl9">第 9 讲</h4>
+<article id="t23" class="qa"><h3><b>23.</b>　三次谐波效率与基频光强成正比</h3><div class="ans small">✘ <b class="no">错误</b>　∝ I³（三光子过程）</div><div class="back"><a href="#tf">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="t24" class="qa"><h3><b>24.</b>　THG 难实现是因为介质没有 χ⁽³⁾</h3><div class="ans small">✘ <b class="no">错误</b>　任何介质都有 χ⁽³⁾；难在相位匹配与损伤阈值</div><div class="back"><a href="#tf">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="t25" class="qa"><h3><b>25.</b>　普通反射镜也能矫正波前畸变</h3><div class="ans small">✘ <b class="no">错误</b>　只有相位共轭镜能（E → E*）</div><div class="back"><a href="#tf">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="t26" class="qa"><h3><b>26.</b>　DFWM 可以看作实时全息过程</h3><div class="ans small">✔ <b class="ok">正确</b>　泵浦作参考光，介质为实时记录介质</div><div class="back"><a href="#tf">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<h4 id="tl10">第 10 讲</h4>
+<article id="t27" class="qa"><h3><b>27.</b>　光克尔效应源于 χ⁽³⁾ 的虚部</h3><div class="ans small">✘ <b class="no">错误</b>　实部；虚部对应吸收</div><div class="back"><a href="#tf">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="t28" class="qa"><h3><b>28.</b>　n₂ 越大的介质响应一定越快</h3><div class="ans small">✘ <b class="no">错误</b>　越大越慢（热效应 n₂ 最大最慢）</div><div class="back"><a href="#tf">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<h4 id="tl11">第 11 讲</h4>
+<article id="t29" class="qa"><h3><b>29.</b>　饱和吸收要求相位匹配</h3><div class="ans small">✘ <b class="no">错误</b>　非参量过程，不要求</div><div class="back"><a href="#tf">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+<article id="t30" class="qa"><h3><b>30.</b>　饱和吸收时基态粒子被抽空</h3><div class="ans small">✔ <b class="ok">正确</b>　可吸收粒子减少，α 下降</div><div class="back"><a href="#tf">↑ 本节</a><a href="#toc">↑ 目录</a></div></article>
+</section>
+<a id="float" href="#top" title="回到顶部">↑</a>
+
+<script>
+(function(){
+  var on=false;
+  var t=document.getElementById('toggle');
+  function apply(){document.body.classList.toggle('hide-ans',on);t.textContent=on?'显示答案':'隐藏答案';}
+  t.onclick=function(){on=!on;apply();};
+})();
+</script>
+<script type="application/json" id="idx">[{"id": "q1", "t": "Q1　什么是非线性光学？它与线性光学的本质区别是什么？", "s": "什么是非线性光学？它与线性光学的本质区别是什么？ 答：①定义：研究强光与物质相互作用中，介质极化强度 P 与光电场 E 成非线性关系的现象；②数学：P = ε₀(χ⁽¹⁾E + χ⁽²⁾EE + χ⁽³⁾EEE + …)，高阶项不可忽略；③物理：光波之间、光与介质之间可交换能量，产生新频率，n、α 随光强变化；④现象：倍频、和频、四波混频、自聚焦、相位共轭等，且不再满足叠加原理。", "k": "第1讲 ★★★"}, {"id": "q2", "t": "Q2　为什么非线性光学现象直到激光出现才被观察到？", "s": "为什么非线性光学现象直到激光出现才被观察到？ 答：①由级数收敛要求，高阶项与线性项之比 ≈ (χ⁽ⁿ⁺¹⁾/χ⁽ⁿ⁾)E ≈ E/E_原子；②E_原子 ≈ 5.8×10⁹~1.6×10¹⁰ V/m，普通光源即使聚焦也远小于此；③1960 年激光（尤其调 Q 脉冲）可提供 10⁶ V/cm 以上强场，使 E 与 E_原子可比；④故非线性光学本质是\"强光光学\"。", "k": "第1讲 ★★★"}, {"id": "q3", "t": "Q3　χ⁽¹⁾、χ⁽²⁾、χ⁽³⁾ 各是几阶张量、多少个分量？物理意义是什么？", "s": "χ⁽¹⁾、χ⁽²⁾、χ⁽³⁾ 各是几阶张量、多少个分量？物理意义是什么？ 答：①χ⁽¹⁾ 二阶张量 9 元，描述线性极化与线性折射率；②χ⁽²⁾ 三阶张量 27 元，描述 SHG、SFG、DFG、Pockels；③χ⁽³⁾ 四阶张量 81 元，描述 THG、FWM、光克尔、TPA；④通式 χ⁽ⁿ⁾ 为 (n+1) 阶、3^(n+1) 个分量，是光与物质非线性相互作用的基本参量。", "k": "第3讲 ★★"}, {"id": "q4", "t": "Q4　非线性极化率张量有哪些对称性？各起什么作用？", "s": "非线性极化率张量有哪些对称性？各起什么作用？ 答：①真实性条件：E、P 为实函数 ⇒ χ(−ω;−ω₁,…) = χ*(ω;ω₁,…)，不减少独立元；②本征置换对称性：输入频率与其下标可互换，**不减少**独立元，只把相等元素合并；③Kleinman 对称性：频率远低于共振、无色散，下标全排列，χ⁽²⁾ 27→18；④完全置换对称性：无损耗且远离共振，18→10；⑤空间结构对称性：由点群决定，对称性越高元越少，中心对称介质 χ⁽²⁾ ≡ 0。", "k": "第3讲 ★★★"}, {"id": "q5", "t": "Q5　证明中心对称介质不存在二阶非线性效应。", "s": "证明中心对称介质不存在二阶非线性效应。 答：①中心反演下 E → −E、P → −P，规律不变 ⇒ P⁽²⁾(−E) = −P⁽²⁾(E)；②按定义 P⁽²⁾ = ε₀χ⁽²⁾EE ⇒ P⁽²⁾(−E) = ε₀χ⁽²⁾(−E)(−E) = P⁽²⁾(E)；③联立得 P⁽²⁾ = −P⁽²⁾ ⇒ P⁽²⁾ = 0 ⇒ χ⁽²⁾ ≡ 0；④同理偶阶全为零、奇阶可存 ⇒ 倍频必须用非中心对称晶体（KDP、BBO、LBO、LiNbO₃、KTP），玻璃液体只能靠三阶效应。", "k": "第3讲 ★★★"}, {"id": "q6", "t": "Q6　什么是 Kleinman 对称性？条件与价值是什么？", "s": "什么是 Kleinman 对称性？条件与价值是什么？ 答：①条件：所有入射频率及其和、差都远低于介质共振频率，介质无损耗、极化率近似与频率无关（无色散）；②内容：张量所有下标可任意交换，dᵢⱼₖ 全对称；③价值：独立元 27→18（约化下标后 10），简化 d_eff 的表达式与测量工作；④注意：共振区不成立。", "k": "第3讲 ★★"}, {"id": "q7", "t": "Q7　什么是简并因子？d 系数与 χ⁽²⁾ 是什么关系？", "s": "什么是简并因子？d 系数与 χ⁽²⁾ 是什么关系？ 答：①当参与作用的频率有相同时，极化表达式中出现多个数值相等的置换项，其数目即简并因子 D；②作用是使 SHG、SFG、DFG 测得的同阶极化率互相衔接、不突变；③工程定义 d = χ⁽²⁾/2，于是 P(2ω) = ε₀d_effE²(ω)；④三阶对应 P⁽³⁾(ω) = (3/4)ε₀χ⁽³⁾｜E｜²E，3/4 也是简并因子。", "k": "第3讲 ★"}, {"id": "q8", "t": "Q8　写出非线性波动方程，说明 P_NL 的物理意义。", "s": "写出非线性波动方程，说明 P_NL 的物理意义。 答：①∇×∇×E + (1/c²)∂²E/∂t² = −μ₀∂²P_NL/∂t²，有吸收时左端加 μ₀σ∂E/∂t；②频域为 ∇×∇×E − k²E = −μ₀ω²P_NL；③物理意义：右端相当于**次波源**，非线性极化以新频率振荡并向空间辐射，产生新频率光波；④只要求出 P_NL，再解方程即可得该介质的非线性现象；P_NL = 0 时退化为线性波动方程。", "k": "第2讲 ★★"}, {"id": "q9", "t": "Q9　什么是慢变振幅近似？为什么必须引入？", "s": "什么是慢变振幅近似？为什么必须引入？ 答：①内容：光场包络在一个波长、一个周期内变化极慢，｜∂²A/∂z²｜ ≪ ｜k∂A/∂z｜、｜∂²A/∂t²｜ ≪ ｜ω∂A/∂t｜；②作用：把二阶波动方程降为一阶微分方程，可对 z 直接积分得解析解；③物理含义：快变相位与缓变包络分离，E = A(r,t)exp[i(k·r − ωt)]；④适用：常规非线性过程均满足，超短脉冲强聚焦时需修正。", "k": "第2讲 ★★★"}, {"id": "q10", "t": "Q10　诺伊曼原理是什么？如何用它确定张量形式？", "s": "诺伊曼原理是什么？如何用它确定张量形式？ 答：①内容：晶体任何物理性质的对称元素必须包含该晶体所属点群的全部对称元素，即性质对称性不低于点群对称性；②做法：把每个对称操作写成坐标变换矩阵，作用于待求张量，令变换前后张量元相等，解出哪些元为零、哪些元相等；③结果：对称性越高独立元越少，如 KDP（D₂d）χ⁽²⁾ 由 27 个减为 3 个（d₁₄ = d₂₅ = d₃₆）；④它是经验性假设原理，已被大量实验证实。", "k": "第4讲 ★★"}, {"id": "q11", "t": "Q11　χ 的实部与虚部分别对应什么物理量？为什么？", "s": "χ 的实部与虚部分别对应什么物理量？为什么？ 答：①实部对应折射率（色散）：P 与 E 同相的分量只改变相位 Δφ = (2π/λ)ΔnL，不改变振幅；②虚部对应吸收：P 与 E 相差 90° 的分量对场做功，导致振幅衰减；③数学上由 n² = 1 + χ⁽¹⁾、α = (ω/nc)χ″ 得出；④推广到三阶：Reχ⁽³⁾ → n₂（光克尔），Imχ⁽³⁾ → β（双光子吸收/饱和吸收）。", "k": "第4讲 ★★★"}, {"id": "q12", "t": "Q12　什么是 Kramers-Kronig 关系？有什么实用价值？", "s": "什么是 Kramers-Kronig 关系？有什么实用价值？ 答：①由因果律决定，响应的实部与虚部互为希尔伯特变换：Δn(ω) = (c/π)P.V.∫Δα(ω′)/(ω′²−ω²)dω′；②意义：吸收谱与色散不独立，测其一可得另一；③实用：n₂ 难直接测，可先测非线性吸收 β（Z 扫描），再由 KK 关系求 n₂ 和 χ⁽³⁾；④解释了饱和吸收必伴饱和折射、反饱和吸收必伴反饱和折射。", "k": "第4讲 ★★★"}, {"id": "q13", "t": "Q13　用洛伦兹振子模型解释正常色散、反常色散与吸收。", "s": "用洛伦兹振子模型解释正常色散、反常色散与吸收。 答：①模型：电子受弹性恢复力与阻尼，r̈ + 2γṙ + ω₀²r = −(e/m)E，解得 χ⁽¹⁾ = Ne²/[mε₀(ω₀²−ω²−2iγω)]；②远离共振（ω ≪ ω₀）：实部随 ω 增大而增大，n 随频率升高而增大，即正常色散；③靠近共振：虚部出现吸收峰，实部在峰两侧急剧变化并变号，长波侧 n 大于短波侧，即反常色散；④结论：出现反常色散必意味着该波段有强吸收。", "k": "第4讲 ★★"}, {"id": "q14", "t": "Q14　强光下为什么要用非简谐振子？微扰法成立的条件？", "s": "强光下为什么要用非简谐振子？微扰法成立的条件？ 答：①强光使电子偏离平衡位置变大，恢复力含非简谐项 a r²，方程非线性；②因 a r² 远小于 ω₀²r，可把 r 展为幂级数逐阶求解（微扰）；③展开得 χ⁽²⁾、χ⁽³⁾，依次减弱约 1/E_原子；④成立条件：场强仍远小于 E_原子，接近原子内场时介质电离击穿，展开失效。", "k": "第4讲 ★"}, {"id": "q15", "t": "Q15　导出三波耦合波方程用了哪些假设？", "s": "导出三波耦合波方程用了哪些假设？ 答：①平面波近似：E 为无限大平面波、只随 z 变化（忽略衍射与横向分布）；②单向（或双向）传播，取前向波；③慢变振幅近似，二阶导数降为一阶；④标量近似：偏振方向固定，用有效非线性极化率 χ_eff（或 d_eff）；⑤此外忽略二阶以上高阶非线性极化。结果：三个一阶方程，右端为\"另两个场之积\"。", "k": "第5讲 ★★★"}, {"id": "q16", "t": "Q16　Manley-Rowe 关系说明什么？", "s": "Manley-Rowe 关系说明什么？ 答：①(1/ω₁)dI₁/dz = (1/ω₂)dI₂/dz = −(1/ω₃)dI₃/dz；②总光强守恒：I₁+I₂+I₃ = 常数，入射场能量的减少等于产生场能量的增加；③光子按 1:1:1 交换：每产生一个 ω₃ 光子必湮灭一个 ω₁ 和一个 ω₂ 光子；④本质：参量过程中介质不参与能量交换，只在光场间转移。", "k": "第5讲 ★★★"}, {"id": "q17", "t": "Q17　参量过程与非参量过程有什么区别？各举三例。", "s": "参量过程与非参量过程有什么区别？各举三例。 答：①参量：介质原子作用后回到初态、不感生实质激发，能量只在光波间转移，**要求相位匹配**；例 SHG、SFG、OPO、FWM、THG。②非参量：能量在光场与介质内能间交换、原子终态≠初态，**不要求相位匹配**（相位自行匹配）；例 SA、TPA、SRS、SBS。③判别口诀：介质是否\"留下激发\"＋是否必须 Δk = 0。", "k": "第5讲 ★★★"}, {"id": "q18", "t": "Q18　倍频效率与哪些量有关？如何提高？", "s": "倍频效率与哪些量有关？如何提高？ 答：①η = (2ω₁²d_eff²L²/(ε₀c³n₁²n₂))I₁sinc²(ΔkL/2)，即 η ∝ d_eff²L²I₁·sinc²；②提高：选 d_eff 大的非中心对称晶体、提高基频功率密度（聚焦/脉冲/腔内）、实现相位匹配 Δk=0、选最佳晶体长度、改善光束质量（基横模）、压缩线宽与发散角、降低损耗；③注意 L 不是越长越好（受三种特征长度限制）。", "k": "第5讲 ★★★"}, {"id": "q19", "t": "Q19　为什么\"倍频晶体越长越好\"是错的？", "s": "为什么\"倍频晶体越长越好\"是错的？ 答：①失配时有相干长度 L_c = π/Δk，超过后倍频光回流给基频光，效率周期性下降；②匹配时基频被耗尽，η = tanh²(ΓL) 趋于饱和，有效倍频长度 L_eff = 1/Γ；③双折射走离使 o、e 光分离，孔径长度 L_a = D/ρ 限制有效作用长度；④晶体越长，允许角、允许线宽、允许温度越小，对光束与环境要求越苛刻；⑤吸收散射与端面损耗也随长度增大。", "k": "第5讲 ★★★"}, {"id": "q20", "t": "Q20　耦合波方程中\"耦合\"的含义？中心对称介质不能倍频如何体现？", "s": "耦合波方程中\"耦合\"的含义？中心对称介质不能倍频如何体现？ 答：①每个频率场的变化率由另两个场的乘积驱动，三个波相互制约、能量互相转移，必须联立求解；②中心对称介质 χ⁽²⁾ ≡ 0 ⇒ d_eff = 0 ⇒ 方程右端源项为零 ⇒ dE₂/dz = 0，倍频场无法增长；③这从数学上重现了\"偶阶效应为零\"的结论。", "k": "第5讲 ★★"}, {"id": "q21", "t": "Q21　高斯光束聚焦一定能提高倍频效率吗？什么是共聚焦？", "s": "高斯光束聚焦一定能提高倍频效率吗？什么是共聚焦？ 答：①短晶体（L ≪ Z₀ = πnw₀²/λ）时 η ∝ I₀L²，聚焦提高 I₀ 故有效；②但 Z₀ 随 w₀ 平方减小，当 L > 2Z₀ 时光束在晶体内迅速发散，有效作用长度受限；③L = 2Z₀ 称共聚焦，此时 η ∝ P/L（与长度成正比，不再 L²）；④强聚焦还易损伤晶体、加剧走离，故存在最佳聚焦。", "k": "第7讲 ★★"}, {"id": "q22", "t": "Q22　什么是有效非线性系数？为什么它不等于手册上的 d 值？", "s": "什么是有效非线性系数？为什么它不等于手册上的 d 值？ 答：①d_eff = ê₃·d:ê₁ê₂，是 χ⁽²⁾ 张量在三个波实际偏振方向上的投影；②相位匹配条件锁定了 θ，故实际参与的只是与角度有关的某个组合，如 KDP I 类 d_eff = d₃₆sinθsin2φ；③因此 d_eff ≤ 最大分量，且随匹配方式与方位角改变（φ = 0 时为零）；④效率由 d_eff² 决定，选晶体要算匹配方式下的 d_eff。", "k": "第7讲 ★★"}, {"id": "q23", "t": "Q23　腔内倍频与腔外倍频有何区别？各适用什么场合？", "s": "腔内倍频与腔外倍频有何区别？各适用什么场合？ 答：①腔外：晶体在腔外单次通过，简单、不引入腔内损耗，适合高功率脉冲激光（调 Q 固体激光器输出耦合 80%~90%，腔内外功率密度接近）；②腔内：腔内功率密度高 5~10 倍，适合连续低功率激光；③代价：晶体损耗使基频功率下降，热效应与双折射更严重，需优化输出耦合；④腔内追求\"多次往返、单次低增益积累\"，不是单次高转换。", "k": "第7讲 ★★"}, {"id": "q24", "t": "Q24　为什么必须相位匹配？不匹配会怎样？", "s": "为什么必须相位匹配？不匹配会怎样？ 答：①正常色散下 n(2ω) > n(ω) ⇒ Δk = (2ω/c)[n(2ω) − n(ω)] > 0；②各点产生的倍频波相位差 Δkz 随 z 累积，到 L_c = π/Δk 时相差 π 而相消；③总场为 ∫e^(iΔkz)dz，强度出现 sinc²(ΔkL/2) 因子，随长度振荡、无法持续增长；④只有 Δk = 0 时各点同相叠加，I₂ ∝ L²，效率最高。", "k": "第6讲 ★★★"}, {"id": "q25", "t": "Q25　如何用双折射实现相位匹配？I 类与 II 类有什么区别？", "s": "如何用双折射实现相位匹配？I 类与 II 类有什么区别？ 答：①e 光折射率随波矢与光轴夹角变化：1/n_e²(θ) = cos²θ/n_o² + sin²θ/n_e²，可在 n_o 与 n_e 间连续调节；②选合适的 o/e 组合使 n(2ω) = n(ω)；③I 类：两基频光子偏振相同（负晶 o+o→e：n_e(2ω,θ) = n_o(ω)；正晶 e+e→o：n_o(2ω) = n_e(ω,θ)）；④II 类：两基频偏振正交（负晶 o+e→e：(1/2)[n_o(ω)+n_e(ω,θ)] = n_e(2ω,θ)），d_eff 与允许角不同。", "k": "第6讲 ★★★"}, {"id": "q26", "t": "Q26　写出负单轴晶体 I 类匹配角公式，各量含义？", "s": "写出负单轴晶体 I 类匹配角公式，各量含义？ 答：①sin²θ_m = [n_o⁻²(ω) − n_o⁻²(2ω)]/[n_e⁻²(2ω) − n_o⁻²(2ω)]；②θ_m 为波矢与光轴夹角；③分子分母须同号，负晶（n_e<n_o）＋正常色散（n(2ω)>n(ω)）恰好满足；④KDP 对 1064 nm 的 θ_m ≈ 41°。", "k": "第6讲 ★★"}, {"id": "q27", "t": "Q27　角度匹配与温度匹配的优缺点？", "s": "角度匹配与温度匹配的优缺点？ 答：①角度匹配（临界）：转动晶体改变 θ，简单快速；但 θ≠90° 有走离、允许角小。②温度匹配（非临界，θ=90°）：走离为零、允许角大、可用长晶体；但需恒温炉、调谐慢、要求 dn/dT 合适（LiNbO₃）。③实际可先用角度粗调、再用温度精调。", "k": "第6讲 ★★"}, {"id": "q28", "t": "Q28　什么是准相位匹配（QPM）？有什么优点？", "s": "什么是准相位匹配（QPM）？有什么优点？ 答：①把铁电晶体自发极化方向周期性反转（周期 Λ），每过一个相干长度使 χ⁽²⁾ 变号，让\"相位错误\"的段落也贡献正能量；②等效条件：Δk = 2π/Λ（用倒格矢补偿失配）；③优点：可用晶体最大非线性系数（如 LiNbO₃ d₃₃）、无走离、可设计任意波长与带宽；④代表：PPLN，当前高效倍频与 OPO 的主流方案。", "k": "第6讲 ★★"}, {"id": "q29", "t": "Q29　什么是走离效应？对倍频有什么影响？", "s": "什么是走离效应？对倍频有什么影响？ 答：①临界匹配（θ≠90°）时 e 光的波矢方向与坡印廷矢量方向不一致，夹角为走离角 ρ；②基频 o 光与倍频 e 光逐渐分离，重叠区减小，超过孔径长度 L_a = D/ρ 后不再有效产生倍频；③后果：效率下降、光束畸变、允许角变小；④对策：90° 非临界匹配、缩短晶体、或用 QPM（偏振一致无走离）。", "k": "第6讲 ★★"}, {"id": "q30", "t": "Q30　和频与差频有什么区别？各举一个应用。", "s": "和频与差频有什么区别？各举一个应用。 答：①和频 ω₃ = ω₁+ω₂，两个低频光子合成高频光子，实现上转换；应用：红外上转换探测与成像（1.06 μm 泵浦 + 10.6 μm → 0.96 μm）。②差频 ω₃ = ω₁−ω₂，高频光子分裂为中频＋低频；应用：产生中远红外、太赫兹（515 nm 与染料激光差频得 2.2~4.2 μm）。③两者都需能量与动量守恒，η ∝ d²L²I。", "k": "第8讲 ★★★"}, {"id": "q31", "t": "Q31　OPA 与 OPO 有什么区别？", "s": "OPA 与 OPO 有什么区别？ 答：①OPA：参量放大器，需外部注入信号光，无谐振腔，单次通过增益 G = cosh²(gz)，大信号指数增长；②OPO：把晶体放入谐振腔，不需要外部信号光，以自发辐射噪声起振，多次往返使增益超过损耗（阈值）后形成稳定输出；③本质：OPO = OPA ＋ 正反馈（谐振腔）；④OPO 输出可调谐、相干性好。", "k": "第8讲 ★★★"}, {"id": "q32", "t": "Q32　OPO 为什么能实现可调谐输出？", "s": "OPO 为什么能实现可调谐输出？ 答：①输出必须同时满足 ω_p = ω_s+ω_i 与 k_p = k_s+k_i；②相位匹配依赖折射率，而 n_e 随 θ 与 T 变化；③改变 θ（角度调谐）或 T（温度调谐）就改变了满足两条件的频率对；④故 ω_s、ω_i 连续可调，而激光器频率由能级决定、不可调；⑤简并点 ω_s = ω_i = ω_p/2 处调谐曲线最陡、带宽最大。", "k": "第8讲 ★★★"}, {"id": "q33", "t": "Q33　比较单共振与双共振 OPO。", "s": "比较单共振与双共振 OPO。 答：①双共振：信号与闲频同时谐振，阈值低（低 1~2 个数量级），但模式竞争导致跳模、功率不稳甚至熄火，调谐困难；②单共振：只谐振一个波，阈值高（∝(1−R)），但输出稳定、无跳模、调谐范围宽、线宽可控；③阈值结构：DRO ∝ (1−R₁)(1−R₂)/(d²L²)，SRO ∝ (1−R)/(d²L²)；④实用以 SRO 为主。", "k": "第8讲 ★★★"}, {"id": "q34", "t": "Q34　为什么和频效率可以大于 1，差频不能？", "s": "为什么和频效率可以大于 1，差频不能？ 答：①效率以弱信号光为基准；②和频中一个 ω₁ 光子变成一个 ω₃ 光子，能量增大 ω₃/ω₁ 倍，故 η_max = ω₃/ω₁ > 1（光子数守恒）；③差频中一个高频光子分裂成两个低频光子，输出总能量不超过输入，故 η < 1；④两者都不违反能量守恒。", "k": "第8讲 ★★"}, {"id": "q35", "t": "Q35　三阶非线性效应与二阶有哪些主要区别？", "s": "三阶非线性效应与二阶有哪些主要区别？ 答：①参与光场：二阶 3 个（2 入 1 出），三阶 4 个（3 入 1 出）；②对称性：χ⁽²⁾ 只在非中心对称介质非零，χ⁽³⁾ 任何介质都有；③强度：χ⁽³⁾ 比 χ⁽²⁾ 弱几个数量级（≈1/E_原子）；④现象：三阶既有参量（THG、FWM、OPC）又有非参量（SA、TPA、SRS、光克尔）；⑤相位匹配：三阶色散失配更大，更难满足。", "k": "第9讲 ★★★"}, {"id": "q36", "t": "Q36　为什么三次谐波难以实现？有哪些解决办法？", "s": "为什么三次谐波难以实现？有哪些解决办法？ 答：①相位匹配难：正常色散使 n(3ω) 明显大于 n(ω)，一般晶体双折射不足以补偿（方解石是唯一可直接匹配的晶体）；②η ∝ I³，需极高光强，超过晶体损伤阈值；③三倍频输出多在紫外，晶体强吸收；④办法：改用气体/金属蒸汽（损伤阈值高、透明范围宽、可共振增强）、用缓冲气体补偿色散（Rb:Xe、Cd:Ar）、双光子/三光子共振增强、工程上\"先倍频再和频\"（1064→532→355 nm）。", "k": "第9讲 ★★★"}, {"id": "q37", "t": "Q37　什么是相位共轭波？它有哪些奇特性质？", "s": "什么是相位共轭波？它有哪些奇特性质？ 答：①定义：复振幅为入射波复共轭的波，E_c ∝ E*，相当于时间反演；②传播方向相反（k → −k），波前空间分布镜面对称；③再经过同一畸变介质时相位畸变自动抵消，恢复原始波前（普通镜面不能）；④可自动回聚到光源点，实现无透镜成像；⑤与入射波在振幅、相位、偏振三方面互为时间反演。", "k": "第9讲 ★★★"}, {"id": "q38", "t": "Q38　简述简并四波混频产生相位共轭波的机理。", "s": "简述简并四波混频产生相位共轭波的机理。 答：①两束反向强泵浦 k₁、k₂ 与探测光 k₃ 在介质中作用；②k₃ 与 k₂ 干涉形成周期性光强分布，经 χ⁽³⁾（实数）转为折射率周期分布，即\"相位栅\"（Λ = λ/[2n sin(θ/2)]）；③泵浦 k₁ 被该光栅布拉格衍射，产生 k₄ = k₁+k₂−k₃，方向与 k₃ 相反、相位为其复共轭；④可视为实时（动态）全息过程，反射率 R = tan²(｜κ｜L)。", "k": "第9讲 ★★"}, {"id": "q39", "t": "Q39　相位共轭有哪些应用？", "s": "相位共轭有哪些应用？ 答：①激光系统波前畸变矫正（热畸变、退偏、材料缺陷），提高光束质量；②脉冲压缩；③无透镜成像与光刻；④大气湍流等随机相位扰动的实时补偿（地空通信、激光打靶跟踪、光镊）；⑤光通信色散补偿与波长变换；⑥光纤陀螺；⑦光计算与图像处理（逻辑运算、图像加减、矩阵运算）。", "k": "第9讲 ★★"}, {"id": "q40", "t": "Q40　四波混频与全息术有何异同？", "s": "四波混频与全息术有何异同？ 答：①相同：都基于两束光干涉形成空间周期分布（光栅），再用另一束光读取；②不同 1：全息要求参考光与信号光同频才能形成稳定光栅，四波混频不要求；③不同 2：全息要求偏振相同，四波混频只要求偏振有重叠；④不同 3：全息是非实时的\"记录—再现\"，DFWM 是实时动态光栅；⑤DFWM 还须满足相位匹配与振幅动态平衡条件。", "k": "第9讲 ★"}, {"id": "q41", "t": "Q41　什么是光克尔效应？物理机制有哪些？", "s": "什么是光克尔效应？物理机制有哪些？ 答：①定义：光电场直接引起折射率变化，Δn = n₂I ∝ E²，源于 χ⁽³⁾ 实部；②机制：电子云畸变（fs，瞬时）、分子空间再分布/取向（ps）、电致伸缩（ns）、热致折射率变化（μs~ms）、非线性电极化（瞬时）；③规律：n₂ 越大响应越慢；④超快开关靠电子云畸变，热致非线性虽强但慢。", "k": "第10讲 ★★★"}, {"id": "q42", "t": "Q42　SPM 与 XPM 有什么区别？", "s": "SPM 与 XPM 有什么区别？ 答：①SPM：光自身强度改变自身折射率，Δφ = (2π/λ)n₂IL，导致频谱展宽（δω = −dΔφ/dt），单束光即可；②XPM：泵浦光改变信号光感受到的折射率，Δn ∝ ｜E_p｜²，表现为信号光附加相移与偏振态变化（光致双折射）；③XPM 两偏振方向系数比 2:1；④应用：SPM 做超连续谱，XPM 做光克尔开关（Δφ = π 时偏振转 90°）。", "k": "第10讲 ★★★"}, {"id": "q43", "t": "Q43　说明自聚焦的物理过程，写出临界功率。", "s": "说明自聚焦的物理过程，写出临界功率。 答：①n₂ > 0 时高斯光束中心强、折射率大，边缘弱、折射率小，介质等效为正的渐变折射率透镜；②波前中心传播慢、边缘快，向入口方向凹陷，光束会聚；③与衍射竞争：自聚焦 > 衍射则成焦，平衡则自陷；④临界功率 P_c = λ²/(8πn₀n₂)，只有 P > P_c 才可能自聚焦；n₂ 越大、波长越短，P_c 越小；⑤n₂ < 0 时相反，为自散焦。", "k": "第10讲 ★★★"}, {"id": "q44", "t": "Q44　稳态、准稳态、瞬态自聚焦有什么区别？", "s": "稳态、准稳态、瞬态自聚焦有什么区别？ 答：①按脉宽 τ 与响应时间 τ_r 区分；②τ ≫ τ_r（连续/长脉冲）：Δn 瞬时跟随，焦距与焦斑稳定 → 稳态；③τ 略大于 τ_r：Δn 随瞬时功率变化，焦点随时间移动 → 准稳态；④τ ≲ τ_r：Δn 跟不上场变化，前后沿经历不同 Δn，形成喇叭形动态自陷 → 瞬态。", "k": "第10讲 ★★"}, {"id": "q45", "t": "Q45　超连续谱是如何产生的？", "s": "超连续谱是如何产生的？ 答：①强飞秒脉冲在介质中自聚焦形成细丝；②SPM 使相位随时间剧变，δω = −dΔφ/dt，产生大量新频率；③配合群速度色散、高阶色散与受激散射，谱宽可达数百纳米甚至一个倍频程；④特征：频谱准周期结构，远场出现中心对称的亮暗同心环（空间自相位调制）。", "k": "第10讲 ★★"}, {"id": "q46", "t": "Q46　饱和吸收与反饱和吸收的机制有何不同？", "s": "饱和吸收与反饱和吸收的机制有何不同？ 答：①SA：基态→第一激发态单光子吸收，强光把基态粒子抽空，可吸收粒子减少，α 随 I 增大而**减小**，最终漂白透明，α = α₀/(1+I/I_s)；②RSA：激发态→更高激发态吸收，且激发态吸收截面大于基态，强光把粒子抽运到激发态后吸收**增强**，α 随 I 增大而增大；③前者\"越照越透\"，后者\"越照越暗\"；④两者都用于光开关与光限幅，但机理相反。", "k": "第11讲 ★★★"}, {"id": "q47", "t": "Q47　什么是双光子吸收？特点与应用？", "s": "什么是双光子吸收？特点与应用？ 答：①介质同时吸收两个光子，电子经虚能级从基态跃迁到激发态，条件是 ω₁+ω₂ 接近某跃迁频率；②α = α₀ + βI，dI/dz = −(α₀+βI)I，α₀≈0 时 T = 1/(1+βI₀L)；③三阶、非参量过程；④弱光下极弱，只在强光（fs/ps 脉冲、强聚焦）下显著，可实现\"只在焦点处吸收\"的三维选择性；⑤应用：双光子显微、双光子聚合 3D 打印、光限幅、自相关测脉宽、三维光存储。", "k": "第11讲 ★★★"}, {"id": "q48", "t": "Q48　说明光限幅器的工作原理。", "s": "说明光限幅器的工作原理。 答：①利用反饱和吸收或 TPA：弱光时 α≈α₀、高透，强光时激发态吸收增强（或 βI 项增大），输出被钳制在安全阈值以下；②保护人眼与探测器免受激光损伤；③要求：激发态/基态吸收截面比大、响应快、损伤阈值高；④另有非线性光栅型限幅器（两块石英光栅＋非线性有机液体，强光下折射率改变使光偏离光阑）。", "k": "第11讲 ★★"}, {"id": "q49", "t": "Q49　为什么非线性吸收属于非参量过程？", "s": "为什么非线性吸收属于非参量过程？ 答：①吸收时光子能量转化为介质内部激发能（电子跃迁、热）；②介质终态不同于初态，能量在光场与介质间交换，而非纯光场间转移；③因此不要求相位匹配，属非参量过程（与 SRS、SBS 同类）；④与倍频、参量放大的\"介质只做促媒\"形成对照。", "k": "第11讲 ★★"}, {"id": "q50", "t": "Q50　非线性吸收与非线性折射有什么联系？", "s": "非线性吸收与非线性折射有什么联系？ 答：①分别是 χ⁽³⁾ 虚部与实部的表现；②通过 KK 关系相互关联：吸收谱变化必伴折射率变化（饱和吸收↔饱和折射，反饱和吸收↔反饱和折射）；③实验上常由 Z 扫描测 β，再经 KK 求 n₂，进而算 χ⁽³⁾；④弱光极限下回到光克尔公式 Δn = n₂I。", "k": "第11讲 ★★"}, {"id": "m1", "t": "1. 非线性光学诞生的标志是", "s": "非线性光学诞生的标志是 A. 1960 年激光器　B. 1961 年 Franken 倍频　C. 1965 年 Bloembergen 专著　D. 1981 年诺贝尔奖", "k": "选择 · 第1—2讲"}, {"id": "m2", "t": "2. 下列不属于二阶非线性效应的是", "s": "下列不属于二阶非线性效应的是 A. 和频　B. 差频　C. 三倍频　D. 光学整流", "k": "选择 · 第1—2讲"}, {"id": "m3", "t": "3. 下列属于非参量过程的是", "s": "下列属于非参量过程的是 A. SHG　B. OPO　C. 受激拉曼散射　D. DFG", "k": "选择 · 第1—2讲"}, {"id": "m4", "t": "4. 非线性效应随阶数升高而减弱，根源是", "s": "非线性效应随阶数升高而减弱，根源是 A. 频率失配　B. 高阶极化率依次减小约 1/E_原子　C. 介质吸收　D. 相位匹配困难", "k": "选择 · 第1—2讲"}, {"id": "m5", "t": "5. 下列介质中能产生二次谐波的是", "s": "下列介质中能产生二次谐波的是 A. 水　B. 玻璃　C. KDP 晶体　D. 空气", "k": "选择 · 第1—2讲"}, {"id": "m6", "t": "6. 关于 χ⁽³⁾，正确的是", "s": "关于 χ⁽³⁾，正确的是 A. 只在非中心对称介质存在　B. 任何介质都存在　C. 只存在于晶体　D. 只在共振时存在", "k": "选择 · 第1—2讲"}, {"id": "m7", "t": "7. 主动非线性效应指", "s": "主动非线性效应指 A. 光与介质无能量交换　B. 介质参量随光强改变　C. 只改变频率　D. 只发生在气体中", "k": "选择 · 第1—2讲"}, {"id": "m8", "t": "8. 下列效应中不需要相位匹配的是", "s": "下列效应中不需要相位匹配的是 A. THG　B. FWM　C. 双光子吸收　D. OPO", "k": "选择 · 第1—2讲"}, {"id": "m9", "t": "9. \"强光\"的判据是", "s": "\"强光\"的判据是 A. 功率大于 1 W　B. 光电场与原子内场可比　C. 光子数大于 10²⁰　D. 脉宽小于 1 ps", "k": "选择 · 第1—2讲"}, {"id": "m10", "t": "10. 下列属于被动（参量）非线性效应的是", "s": "下列属于被动（参量）非线性效应的是 A. 自聚焦　B. 反饱和吸收　C. 光参量放大　D. 饱和吸收", "k": "选择 · 第1—2讲"}, {"id": "m11", "t": "11. 二阶非线性极化率张量的分量个数是", "s": "二阶非线性极化率张量的分量个数是 A. 9　B. 18　C. 27　D. 81", "k": "选择 · 第3—4讲"}, {"id": "m12", "t": "12. χ⁽³⁾ 是", "s": "χ⁽³⁾ 是 阶张量　A. 2　B. 3　C. 4　D. 5", "k": "选择 · 第3—4讲"}, {"id": "m13", "t": "13. Kleinman 对称性成立的条件是", "s": "Kleinman 对称性成立的条件是 A. 强光入射　B. 频率远离共振且无损耗　C. 中心对称介质　D. 各向同性介质", "k": "选择 · 第3—4讲"}, {"id": "m14", "t": "14. χ⁽²⁾ 经 Kleinman 对称性后独立元个数为", "s": "χ⁽²⁾ 经 Kleinman 对称性后独立元个数为 A. 27　B. 18　C. 10　D. 3", "k": "选择 · 第3—4讲"}, {"id": "m15", "t": "15. 晶体宏观物理性质由", "s": "晶体宏观物理性质由 决定　A. 230 空间群　B. 32 点群　C. 7 晶系　D. 14 布拉菲格子", "k": "选择 · 第3—4讲"}, {"id": "m16", "t": "16. KDP（D₂d）的 χ⁽²⁾ 独立元个数是", "s": "KDP（D₂d）的 χ⁽²⁾ 独立元个数是 A. 1　B. 2　C. 3　D. 6", "k": "选择 · 第3—4讲"}, {"id": "m17", "t": "17. d 与 χ⁽²⁾ 的关系是", "s": "d 与 χ⁽²⁾ 的关系是 A. d = χ⁽²⁾　B. d = χ⁽²⁾/2　C. d = 2χ⁽²⁾　D. d = χ⁽²⁾/4", "k": "选择 · 第3—4讲"}, {"id": "m18", "t": "18. 真实性条件表明", "s": "真实性条件表明 A. χ 为纯虚数　B. χ(−ω) = χ*(ω)　C. χ 与频率无关　D. χ 为实数", "k": "选择 · 第3—4讲"}, {"id": "m19", "t": "19. 本征置换对称性的作用是", "s": "本征置换对称性的作用是 A. 减少独立元　B. 使相等元素合并书写，不减独立元　C. 使张量全对称　D. 使 χ 为实数", "k": "选择 · 第3—4讲"}, {"id": "m20", "t": "20. 洛伦兹模型中 χ⁽¹⁾ 的虚部对应", "s": "洛伦兹模型中 χ⁽¹⁾ 的虚部对应 A. 折射率　B. 吸收系数　C. 群速度　D. 非线性系数", "k": "选择 · 第3—4讲"}, {"id": "m21", "t": "21. 反常色散出现的波段必定", "s": "反常色散出现的波段必定 A. 透明　B. 强吸收　C. 非线性强　D. 无双折射", "k": "选择 · 第3—4讲"}, {"id": "m22", "t": "22. KK 关系的物理基础是", "s": "KK 关系的物理基础是 A. 能量守恒　B. 因果律　C. 动量守恒　D. 时间反演对称性", "k": "选择 · 第3—4讲"}, {"id": "m23", "t": "23. 微观极化率 α 与 χ⁽¹⁾ 的关系是", "s": "微观极化率 α 与 χ⁽¹⁾ 的关系是 A. χ⁽¹⁾ = Nα　B. χ⁽¹⁾ = Nα/ε₀　C. χ⁽¹⁾ = α/N　D. χ⁽¹⁾ = ε₀Nα", "k": "选择 · 第3—4讲"}, {"id": "m24", "t": "24. 三波耦合方程中相位失配因子为", "s": "三波耦合方程中相位失配因子为 A. k₁+k₂+k₃　B. k₃−k₁−k₂　C. k₁−k₂　D. 2k₁−k₂", "k": "选择 · 第5讲"}, {"id": "m25", "t": "25. 相位匹配时倍频光强与晶体长度的关系是", "s": "相位匹配时倍频光强与晶体长度的关系是 A. 正比　B. 平方正比　C. 三次方　D. 无关", "k": "选择 · 第5讲"}, {"id": "m26", "t": "26. 相干长度 L_c 等于", "s": "相干长度 L_c 等于 A. π/Δk　B. 2π/Δk　C. Δk/π　D. λ/Δk", "k": "选择 · 第5讲"}, {"id": "m27", "t": "27. 倍频效率与 d_eff 的关系是", "s": "倍频效率与 d_eff 的关系是 A. 正比　B. 平方正比　C. 反比　D. 无关", "k": "选择 · 第5讲"}, {"id": "m28", "t": "28. 晶体长度等于 2 倍相干长度且失配时，倍频效率", "s": "晶体长度等于 2 倍相干长度且失配时，倍频效率 A. 最大　B. 为零　C. 一半　D. 无法判断", "k": "选择 · 第5讲"}, {"id": "m29", "t": "29. Manley-Rowe 关系表明", "s": "Manley-Rowe 关系表明 A. 介质吸收能量　B. 光子按 1:1:1 交换　C. 效率恒为 1　D. 相位必须失配", "k": "选择 · 第5讲"}, {"id": "m30", "t": "30. 三波耦合方程右端源项是", "s": "三波耦合方程右端源项是 A. 一个场的平方　B. 另两个场的乘积　C. 场的一阶导　D. 常数", "k": "选择 · 第5讲"}, {"id": "m31", "t": "31. 共焦参数 Z₀ 等于", "s": "共焦参数 Z₀ 等于 A. πw₀²/λ　B. πnw₀²/λ　C. 2πw₀/λ　D. λ/(πnw₀²)", "k": "选择 · 第6—7讲"}, {"id": "m32", "t": "32. 共聚焦条件下倍频效率与长度的关系是", "s": "共聚焦条件下倍频效率与长度的关系是 A. 正比　B. 平方正比　C. 无关　D. 反比", "k": "选择 · 第6—7讲"}, {"id": "m33", "t": "33. 孔径长度的表达式是", "s": "孔径长度的表达式是 A. D·ρ　B. D/ρ　C. ρ/D　D. 1/(Dρ)", "k": "选择 · 第6—7讲"}, {"id": "m34", "t": "34. KDP I 类匹配时 d_eff 与方位角的关系是", "s": "KDP I 类匹配时 d_eff 与方位角的关系是 A. cos2φ　B. sin2φ　C. 与 φ 无关　D. tanφ", "k": "选择 · 第6—7讲"}, {"id": "m35", "t": "35. 下列不属于限制晶体长度因素的是", "s": "下列不属于限制晶体长度因素的是 A. 有效倍频长度　B. 相干长度　C. 孔径长度　D. 普朗克长度", "k": "选择 · 第6—7讲"}, {"id": "m36", "t": "36. 负单轴晶体满足", "s": "负单轴晶体满足 A. n_e > n_o　B. n_e < n_o　C. n_e = n_o　D. 与方向无关", "k": "选择 · 第6—7讲"}, {"id": "m37", "t": "37. 光沿光轴传播时", "s": "光沿光轴传播时 A. 双折射最大　B. 不发生双折射　C. n_e 最小　D. 只有 e 光", "k": "选择 · 第6—7讲"}, {"id": "m38", "t": "38. I 类相位匹配的两基频光偏振", "s": "I 类相位匹配的两基频光偏振 A. 正交　B. 相同　C. 圆偏振　D. 无要求", "k": "选择 · 第6—7讲"}, {"id": "m39", "t": "39. 温度匹配又称", "s": "温度匹配又称 A. 临界匹配　B. 非临界匹配　C. 准相位匹配　D. 角度匹配", "k": "选择 · 第6—7讲"}, {"id": "m40", "t": "40. 对负单轴晶体 I 类匹配，正确的是", "s": "对负单轴晶体 I 类匹配，正确的是 A. n_o(2ω) = n_e(ω,θ)　B. n_e(2ω,θ) = n_o(ω)　C. n_e(ω,θ) = n_e(2ω)　D. n_o(ω) = n_o(2ω)", "k": "选择 · 第6—7讲"}, {"id": "m41", "t": "41. 准相位匹配通过", "s": "准相位匹配通过 补偿相位失配　A. 双折射　B. 周期性反转 χ⁽²⁾ 符号　C. 改变温度　D. 增大光强", "k": "选择 · 第6—7讲"}, {"id": "m42", "t": "42. 基波高消耗时倍频效率随长度的规律是", "s": "基波高消耗时倍频效率随长度的规律是 A. 线性　B. 平方　C. tanh²　D. 指数", "k": "选择 · 第6—7讲"}, {"id": "m43", "t": "43. 有效倍频长度与增益系数的关系是", "s": "有效倍频长度与增益系数的关系是 A. Γ　B. 1/Γ　C. Γ²　D. 2π/Γ", "k": "选择 · 第6—7讲"}, {"id": "m44", "t": "44. 走离效应产生的根源是", "s": "走离效应产生的根源是 A. 色散　B. 双折射　C. 吸收　D. 衍射", "k": "选择 · 第6—7讲"}, {"id": "m45", "t": "45. 判断晶体能否用于倍频，首要看", "s": "判断晶体能否用于倍频，首要看 A. 是否透明　B. 是否非中心对称　C. 是否单轴　D. 是否易生长", "k": "选择 · 第6—7讲"}, {"id": "m46", "t": "46. OPA 中闲频光频率满足", "s": "OPA 中闲频光频率满足 A. ω_i = ω_p+ω_s　B. ω_i = ω_p−ω_s　C. ω_i = ω_s−ω_p　D. ω_i = ω_p/2", "k": "选择 · 第8讲"}, {"id": "m47", "t": "47. 和频过程实现的是", "s": "和频过程实现的是 A. 频率上转换　B. 频率下转换　C. 相位共轭　D. 饱和吸收", "k": "选择 · 第8讲"}, {"id": "m48", "t": "48. OPO 与激光器的根本区别是", "s": "OPO 与激光器的根本区别是 A. 无需增益介质　B. 振荡频率由泵浦频率与相位匹配决定　C. 不需谐振腔　D. 输出为脉冲", "k": "选择 · 第8讲"}, {"id": "m49", "t": "49. 简并 OPO 的输出频率为", "s": "简并 OPO 的输出频率为 A. ω_p　B. 2ω_p　C. ω_p/2　D. ω_p/3", "k": "选择 · 第8讲"}, {"id": "m50", "t": "50. 单共振 OPO 的阈值比双共振", "s": "单共振 OPO 的阈值比双共振 A. 低　B. 高　C. 相同　D. 无关", "k": "选择 · 第8讲"}, {"id": "m51", "t": "51. OPO 角度调谐通过改变", "s": "OPO 角度调谐通过改变 实现　A. 泵浦功率　B. 波矢与光轴夹角　C. 晶体长度　D. 腔长", "k": "选择 · 第8讲"}, {"id": "m52", "t": "52. 和频效率的上限是", "s": "和频效率的上限是 A. 1　B. ω₃/ω₁　C. ω₁/ω₃　D. 无穷", "k": "选择 · 第8讲"}, {"id": "m53", "t": "53. 下列过程可产生中远红外的是", "s": "下列过程可产生中远红外的是 A. SHG　B. SFG　C. DFG　D. THG", "k": "选择 · 第8讲"}, {"id": "m54", "t": "54. 三次谐波的频率关系是", "s": "三次谐波的频率关系是 A. ω₃=ω₁+ω₂　B. ω₃=3ω　C. ω₃=ω/3　D. ω₃=2ω", "k": "选择 · 第9—11讲"}, {"id": "m55", "t": "55. 相位共轭波的复振幅满足", "s": "相位共轭波的复振幅满足 A. E_c = E　B. E_c = −E　C. E_c = E*　D. E_c = 2E", "k": "选择 · 第9—11讲"}, {"id": "m56", "t": "56. 产生后向相位共轭波最典型的构型是", "s": "产生后向相位共轭波最典型的构型是 A. 前向 DFWM　B. 后向 DFWM　C. 三波混频　D. SHG", "k": "选择 · 第9—11讲"}, {"id": "m57", "t": "57. 自聚焦发生的条件是", "s": "自聚焦发生的条件是 A. n₂<0　B. n₂>0 且 P>P_c　C. P<P_c　D. 与 n₂ 无关", "k": "选择 · 第9—11讲"}, {"id": "m58", "t": "58. 下列机制中响应最快的是", "s": "下列机制中响应最快的是 A. 热效应　B. 电致伸缩　C. 分子取向　D. 电子云畸变", "k": "选择 · 第9—11讲"}, {"id": "m59", "t": "59. 光学相位共轭属于", "s": "光学相位共轭属于 A. 二阶参量过程　B. 三阶参量过程　C. 三阶非参量过程　D. 线性效应", "k": "选择 · 第9—11讲"}, {"id": "m60", "t": "60. 双光子吸收中 α 与光强的关系是", "s": "双光子吸收中 α 与光强的关系是 A. α=α₀　B. α=α₀+βI　C. α=α₀/(1+I/I_s)　D. α ∝ I²", "k": "选择 · 第9—11讲"}, {"id": "t1", "t": "1. 非线性光学中折射率只与频率有关", "s": "非线性光学中折射率只与频率有关 还与光强有关：n = n₀+n₂I", "k": "判断 · 第1讲"}, {"id": "t2", "t": "2. 参量过程中介质不感生实质激发", "s": "参量过程中介质不感生实质激发 原子回到初态，只做\"促媒\"", "k": "判断 · 第1讲"}, {"id": "t3", "t": "3. 中心对称介质中 χ⁽²⁾ 恒为零", "s": "中心对称介质中 χ⁽²⁾ 恒为零 偶阶全零，奇阶可存", "k": "判断 · 第3讲"}, {"id": "t4", "t": "4. 本征置换对称性可以减少独立张量元", "s": "本征置换对称性可以减少独立张量元 不减少，只说明哪些元相等", "k": "判断 · 第3讲"}, {"id": "t5", "t": "5. 非参量过程只出现在高阶非线性极化中", "s": "非参量过程只出现在高阶非线性极化中 二阶无典型非参量过程", "k": "判断 · 第5讲"}, {"id": "t6", "t": "6. 倍频光强与基频光强成正比", "s": "倍频光强与基频光强成正比 平方正比（两光子合成一光子）", "k": "判断 · 第5讲"}, {"id": "t7", "t": "7. Δk ≠ 0 时倍频光强随长度单调增加", "s": "Δk ≠ 0 时倍频光强随长度单调增加 周期性振荡，sinc² 包络", "k": "判断 · 第5讲"}, {"id": "t8", "t": "8. 角度匹配中 θ = 90° 时走离为零", "s": "角度匹配中 θ = 90° 时走离为零 即非临界匹配", "k": "判断 · 第6讲"}, {"id": "t9", "t": "9. θ = 0° 时最容易实现相位匹配", "s": "θ = 0° 时最容易实现相位匹配 沿光轴无双折射，n_e = n_o", "k": "判断 · 第6讲"}, {"id": "t10", "t": "10. I 类匹配要求两基频光偏振正交", "s": "I 类匹配要求两基频光偏振正交 I 类同偏振，II 类正交", "k": "判断 · 第6讲"}, {"id": "t11", "t": "11. 负单轴晶体 n_e < n_o", "s": "负单轴晶体 n_e < n_o KDP、BBO、方解石", "k": "判断 · 第6讲"}, {"id": "t12", "t": "12. 温度匹配需要恒温控制，但允许角大", "s": "温度匹配需要恒温控制，但允许角大 非临界匹配的代价", "k": "判断 · 第6讲"}, {"id": "t13", "t": "13. 准相位匹配可用晶体最大非线性系数 d₃₃", "s": "准相位匹配可用晶体最大非线性系数 d₃₃ 且无走离，PPLN 为代表", "k": "判断 · 第6讲"}, {"id": "t14", "t": "14. 晶体越长倍频效率一定越高", "s": "晶体越长倍频效率一定越高 受 L_eff、L_c、L_a 限制", "k": "判断 · 第7讲"}, {"id": "t15", "t": "15. 相位匹配时效率 ∝ L²，共聚焦时 ∝ L", "s": "相位匹配时效率 ∝ L²，共聚焦时 ∝ L 束腰随长度放大导致饱和", "k": "判断 · 第7讲"}, {"id": "t16", "t": "16. 腔内倍频一定比腔外倍频输出高", "s": "腔内倍频一定比腔外倍频输出高 基频损耗增大可能使输出下降", "k": "判断 · 第7讲"}, {"id": "t17", "t": "17. 和频效率可以大于 1", "s": "和频效率可以大于 1 按信号光算，上限 ω₃/ω₁", "k": "判断 · 第8讲"}, {"id": "t18", "t": "18. 差频效率可以大于 1", "s": "差频效率可以大于 1 高频光子分裂，总能量不增", "k": "判断 · 第8讲"}, {"id": "t19", "t": "19. OPA 不需要外部信号光", "s": "OPA 不需要外部信号光 需要；不需要的是 OPO", "k": "判断 · 第8讲"}, {"id": "t20", "t": "20. OPO 的振荡频率与泵浦频率无关", "s": "OPO 的振荡频率与泵浦频率无关 恰由泵浦频率与相位匹配决定", "k": "判断 · 第8讲"}, {"id": "t21", "t": "21. 简并 OPO 输出 ω_s = ω_i = ω_p/2", "s": "简并 OPO 输出 ω_s = ω_i = ω_p/2 此处调谐曲线最陡、带宽最大", "k": "判断 · 第8讲"}, {"id": "t22", "t": "22. 双共振 OPO 阈值低但易跳模、熄火", "s": "双共振 OPO 阈值低但易跳模、熄火 单共振稳定但阈值高", "k": "判断 · 第8讲"}, {"id": "t23", "t": "23. 三次谐波效率与基频光强成正比", "s": "三次谐波效率与基频光强成正比 ∝ I³（三光子过程）", "k": "判断 · 第9讲"}, {"id": "t24", "t": "24. THG 难实现是因为介质没有 χ⁽³⁾", "s": "THG 难实现是因为介质没有 χ⁽³⁾ 任何介质都有 χ⁽³⁾；难在相位匹配与损伤阈值", "k": "判断 · 第9讲"}, {"id": "t25", "t": "25. 普通反射镜也能矫正波前畸变", "s": "普通反射镜也能矫正波前畸变 只有相位共轭镜能（E → E*）", "k": "判断 · 第9讲"}, {"id": "t26", "t": "26. DFWM 可以看作实时全息过程", "s": "DFWM 可以看作实时全息过程 泵浦作参考光，介质为实时记录介质", "k": "判断 · 第9讲"}, {"id": "t27", "t": "27. 光克尔效应源于 χ⁽³⁾ 的虚部", "s": "光克尔效应源于 χ⁽³⁾ 的虚部 实部；虚部对应吸收", "k": "判断 · 第10讲"}, {"id": "t28", "t": "28. n₂ 越大的介质响应一定越快", "s": "n₂ 越大的介质响应一定越快 越大越慢（热效应 n₂ 最大最慢）", "k": "判断 · 第10讲"}, {"id": "t29", "t": "29. 饱和吸收要求相位匹配", "s": "饱和吸收要求相位匹配 非参量过程，不要求", "k": "判断 · 第11讲"}, {"id": "t30", "t": "30. 饱和吸收时基态粒子被抽空", "s": "饱和吸收时基态粒子被抽空 可吸收粒子减少，α 下降", "k": "判断 · 第11讲"}]</script>
+<script>
+(function(){
+  var data = JSON.parse(document.getElementById('idx').textContent);
+  var q = document.getElementById('q'), box = document.getElementById('hits'), sel = -1;
+
+  function render(list, kw){
+    if(!kw){ box.classList.remove('on'); box.innerHTML=''; return; }
+    if(!list.length){ box.innerHTML = '<div class="no">没找到，换个词试试（如 相位匹配 / 走离 / Q15）</div>'; box.classList.add('on'); return; }
+    box.innerHTML = list.slice(0,14).map(function(d,i){
+      return '<a href="#'+d.id+'" data-i="'+i+'">'+d.t+'<span class="k">'+d.k+'</span></a>';
+    }).join('');
+    box.classList.add('on'); sel = -1;
+  }
+  function search(kw){
+    kw = kw.trim().toLowerCase();
+    if(!kw){ render([],''); return []; }
+    var res = data.filter(function(d){
+      return (d.t + ' ' + d.s).toLowerCase().indexOf(kw) >= 0;
+    });
+    render(res, kw);
+    return res;
+  }
+  q.addEventListener('input', function(){ search(q.value); });
+  q.addEventListener('keydown', function(e){
+    var links = box.querySelectorAll('a');
+    if(e.key === 'Enter'){
+      var r = search(q.value);
+      if(r.length){ location.hash = r[0].id; box.classList.remove('on'); }
+      e.preventDefault();
+    } else if(e.key === 'ArrowDown' && links.length){
+      sel = Math.min(sel+1, links.length-1); links[sel].classList.add('sel'); links[sel].scrollIntoView({block:'nearest'}); e.preventDefault();
+    } else if(e.key === 'ArrowUp' && links.length){
+      sel = Math.max(sel-1, 0); links[sel].classList.add('sel'); links[sel].scrollIntoView({block:'nearest'}); e.preventDefault();
+    } else if(e.key === 'Escape'){ box.classList.remove('on'); }
+  });
+  box.addEventListener('click', function(){ box.classList.remove('on'); q.blur(); });
+  document.addEventListener('click', function(e){ if(!e.target.closest('.searchbox')) box.classList.remove('on'); });
+
+  // 支持 ?q=关键词 直接搜
+  var m = location.search.match(/[?&]q=([^&]*)/);
+  if(m){ var kw = decodeURIComponent(m[1]); q.value = kw; search(kw); }
+})();
+</script>
+</body></html>
